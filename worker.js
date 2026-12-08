@@ -4,13 +4,22 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Forward API calls to the existing backend Worker without changing it.
+    // Проверка работоспособности Worker
+    if (url.pathname === "/api/health") {
+      return Response.json({
+        ok: true,
+        worker: "svet-dlya-tebya",
+        message: "Worker is running"
+      });
+    }
+
+    // Перенаправление API на основной чекер
     if (url.pathname.startsWith("/api/")) {
       const backendUrl = new URL(url.pathname + url.search, BACKEND_ORIGIN);
       return fetch(new Request(backendUrl, request));
     }
 
-    // Serve the static website files from this Worker version.
+    // Отображение сайта
     return env.ASSETS.fetch(request);
   }
 };
