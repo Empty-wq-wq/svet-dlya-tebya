@@ -3,6 +3,9 @@
   "name": "svet-dlya-tebya",
   "main": "./worker.js",
   "compatibility_date": "2026-12-08",
+  "compatibility_flags": [
+    "global_fetch_strictly_public"
+  ],
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
