@@ -10,11 +10,38 @@ const dateKey = (d) => kyiv.format(d);
 const todayKey = dateKey(new Date());
 const plusDay = (key,n) => {const [y,m,d]=key.split("-").map(Number);const x=new Date(Date.UTC(y,m-1,d+n,12));return x.toISOString().slice(0,10)};
 const fmtDate = key => {const [y,m,d]=key.split("-").map(Number);return new Intl.DateTimeFormat("ru-RU",{timeZone:"Europe/Kyiv",day:"numeric",month:"long",weekday:"long"}).format(new Date(Date.UTC(y,m-1,d,12)))};
-const normSlots = slots => Array.isArray(slots) ? slots.filter(s=>Array.isArray(s)&&s.length===2&&/^(?:[01]\d|2[0-3]):[0-5]\d$|^24:00$/.test(s[0])&&/^(?:[01]\d|2[0-3]):[0-5]\d$|^24:00$/.test(s[1])).map(s=>[s[0],s[1]]) : [];
+
+function mins(t){const [h,m]=t.split(":").map(Number);return h*60+m}
+
+const normSlots = slots => {
+  if (!Array.isArray(slots)) return [];
+
+  const toTime = value => {
+    if (typeof value === "number" &&
+        Number.isInteger(value) &&
+        value >= 0 && value <= 1440) {
+      const h = Math.floor(value / 60);
+      const m = value % 60;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+    }
+
+    if (typeof value === "string" &&
+        /^(?:[01]\d|2[0-3]):[0-5]\d$|^24:00$/.test(value)) {
+      return value;
+    }
+
+    return null;
+  };
+
+  return slots
+    .filter(s => Array.isArray(s) && s.length === 2)
+    .map(s => [toTime(s[0]), toTime(s[1])])
+    .filter(([a, b]) => a !== null && b !== null && mins(b) > mins(a));
+};
+
 function validSchedule(d){return !!d&&d.ok===true&&String(d.operator??"")===OPERATOR_ID&&String(d.group??"")===GROUP_ID&&Array.isArray(d.schedules)&&d.schedules.every(r=>r&&typeof r==="object"&&typeof r.day==="string"&&typeof r.status==="string"&&Array.isArray(r.slots));}
 function validChanges(d){return !!d&&d.ok===true&&String(d.operator??"")===OPERATOR_ID&&String(d.group??"")===GROUP_ID&&Array.isArray(d.changes);}
 function rowFor(key){return schedule.find(x=>x.day===key)||null}
-function mins(t){const [h,m]=t.split(":").map(Number);return h*60+m}
 function intervals(row){return row?normSlots(row.slots).map(([a,b])=>[mins(a),mins(b)]).filter(x=>x[1]>x[0]):[]}
 function statusText(row){if(!row)return ["Нет данных на эту дату","Расписание ещё не получено"];if(row.status==="WaitingForSchedule")return ["Ожидаем график","ЯСНО ещё не опубликовала расписание"];if(row.status!=="ScheduleApplies")return ["Статус неизвестен","Проверяем данные источника"];return intervals(row).length?["Есть плановые отключения","Ниже показаны интервалы по графику"]:["Свет будет весь день","По опубликованному графику отключений нет"];}
 function makeTrack(el,row){if(!el)return;el.innerHTML="";const off=intervals(row);let cursor=0;for(const [a,b] of off){if(a>cursor)addSeg(el,a-cursor,"is-ok");addSeg(el,b-a,"is-alert");cursor=b;}if(cursor<1440)addSeg(el,1440-cursor,row&&row.status==="ScheduleApplies"?"is-ok":"is-warn");}
@@ -26,18 +53,21 @@ function renderCalendar(){const el=$("calendar-list");el.innerHTML="";schedule.s
 function renderHistory(){const el=$("history-list");el.innerHTML="";const c=changes.slice(0,10);$("stat-total").textContent=c.length;$("stat-added").textContent=c.filter(x=>x.kind==="added").length;$("stat-removed").textContent=c.filter(x=>x.kind==="removed").length;$("stat-changed").textContent=c.filter(x=>x.kind==="changed").length;if(!c.length){el.innerHTML='<div class="card empty">Изменений пока нет</div>';return;}c.forEach(x=>{const d=document.createElement("article");d.className="card history-row";const label={added:"Добавлены интервалы",removed:"Убраны интервалы",changed:"Изменён график"}[x.kind]||"Изменение";d.innerHTML=`<span><b>${label}</b><br><small>${x.day||""}</small></span><span>${x.detected_at?new Date(x.detected_at).toLocaleString("ru-RU"):""}</span>`;el.appendChild(d);});}
 function renderAll(){renderHome();renderDetailed();renderCalendar();renderHistory();}
 function setSync(text,state){$("sync-status").textContent=text;$("sync-indicator").className="dot "+(state||"");}
+
 async function loadData(){try{const [a,b]=await Promise.allSettled([fetch(API_BASE+"/schedule",{cache:"no-store"}),fetch(API_BASE+"/changes",{cache:"no-store"})]);if(a.status!=="fulfilled"||!a.value.ok)throw Error("Не удалось получить расписание");const sd=await a.value.json();if(!validSchedule(sd))throw Error("Ответ расписания не прошёл проверку");schedule=sd.schedules.map(r=>({...r,slots:normSlots(r.slots)}));lastSuccess=sd.last_success||null;if(b.status==="fulfilled"&&b.value.ok){const cd=await b.value.json();if(validChanges(cd))changes=cd.changes;}cached={schedule,changes,lastSuccess,savedAt:Date.now()};try{localStorage.setItem(CACHE_KEY,JSON.stringify(cached));}catch(e){}renderAll();const stamp=lastSuccess?new Date(lastSuccess).toLocaleTimeString("ru-RU",{timeZone:"Europe/Kyiv",hour:"2-digit",minute:"2-digit"}):"—";$("sync-time").textContent=stamp;$("settings-last-sync").textContent="Последняя синхронизация: "+(lastSuccess?new Date(lastSuccess).toLocaleString("ru-RU"):"неизвестно");setSync("Данные обновлены","online");}catch(e){setSync("Не удалось обновить данные","error");$("connection-status").textContent="Соединение: ошибка загрузки";if(!schedule.length)$("current-status-description").textContent="Нет связи с сервером. Проверьте подключение и попробуйте обновить.";}}
 function switchView(name){document.querySelectorAll(".app-view").forEach(x=>x.classList.toggle("active",x.id==="view-"+name));document.querySelectorAll(".nav-button").forEach(x=>x.classList.toggle("active",x.dataset.view===name));}
 document.querySelectorAll(".nav-button").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
 $("refresh-button").addEventListener("click",loadData);
 $("schedule-today-button").addEventListener("click",()=>{selectedDay=0;$("schedule-today-button").classList.add("active");$("schedule-tomorrow-button").classList.remove("active");renderDetailed();});
 $("schedule-tomorrow-button").addEventListener("click",()=>{selectedDay=1;$("schedule-tomorrow-button").classList.add("active");$("schedule-today-button").classList.remove("active");renderDetailed();});
+
 async function setupSW(){if(!("serviceWorker"in navigator)){$("sw-status").textContent="Service Worker не поддерживается";return;}try{await navigator.serviceWorker.register("./sw.js");$("sw-status").textContent="Service Worker: активен";}catch(e){$("sw-status").textContent="Service Worker: ошибка регистрации";}}
 function b64ToBytes(s){const p="=".repeat((4-s.length%4)%4);const b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0));}
 async function pushState(){const supported="serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window;$("push-status").textContent=supported?"Push-уведомления поддерживаются этим браузером":"Push-уведомления не поддерживаются";$("notification-permission").textContent="Разрешение: "+("Notification"in window?Notification.permission:"недоступно");}
 $("enable-push-button").addEventListener("click",async()=>{try{if(!("Notification"in window)||!("serviceWorker"in navigator))throw Error("Браузер не поддерживает уведомления");if(!window.matchMedia("(display-mode: standalone)").matches&&!window.navigator.standalone){$("push-hint").textContent="Сначала установи приложение на экран «Домой» через Safari.";return;}const permission=await Notification.requestPermission();if(permission!=="granted")throw Error("Разрешение на уведомления не выдано");const reg=await navigator.serviceWorker.ready;const vr=await fetch(API_BASE+"/vapid");if(!vr.ok)throw Error("Не удалось получить ключ уведомлений");const vd=await vr.json();if(!vd.ok||!vd.publicKey)throw Error("Ключ уведомлений недоступен");let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64ToBytes(vd.publicKey)});const res=await fetch(API_BASE+"/subscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(sub)});if(!res.ok)throw Error("Не удалось сохранить подписку");$("push-hint").textContent="Уведомления включены ❤️";await pushState();}catch(e){$("push-hint").textContent=e.message;}});
 $("disable-push-button").addEventListener("click",async()=>{try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await fetch(API_BASE+"/unsubscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({endpoint:sub.endpoint})});await sub.unsubscribe();}$("push-hint").textContent="Подписка отключена";}catch(e){$("push-hint").textContent="Не удалось отключить подписку";}});
-window.addEventListener("online",()=>{$("connection-status").textContent="Соединение: есть";loadData();});window.addEventListener("offline",()=>$("connection-status").textContent="Соединение: нет");
+window.addEventListener("online",()=>{$("connection-status").textContent="Соединение: есть";loadData();});
+window.addEventListener("offline",()=>$("connection-status").textContent="Соединение: нет");
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadData();});
 try{const raw=localStorage.getItem(CACHE_KEY);if(raw){cached=JSON.parse(raw);if(cached&&Array.isArray(cached.schedule)){schedule=cached.schedule;changes=Array.isArray(cached.changes)?cached.changes:[];lastSuccess=cached.lastSuccess;renderAll();setSync("Показаны сохранённые данные","");}}}catch(e){}
 setupSW();pushState();$("connection-status").textContent=navigator.onLine?"Соединение: есть":"Соединение: нет";loadData();setInterval(()=>{if(!document.hidden)loadData();},300000);
