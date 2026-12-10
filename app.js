@@ -108,12 +108,13 @@ const compliments = [
   'Даже маленькая новость от тебя делает мой день приятнее.'
 ];
 
-function stickerFor(phrase){
+function stickerFor(phrase) {
   const p = phrase.toLowerCase();
+
   if (/кис|кот|лапк/.test(p)) return "🐱";
   if (/зай|лапочк/.test(p)) return "🐰";
-  if (/голос|слуш|истори/.test(p)) return "🎧";
-  if (/улыб|смеё|смеет|смея/.test(p)) return "😊";
+  if (/голос|слуш/.test(p)) return "🎧";
+  if (/улыб|сме/.test(p)) return "😊";
   if (/фото|смотр|глаз|красив|красот/.test(p)) return "🎀";
   if (/сообщ|перепис|разговор|делишься|новост/.test(p)) return "💌";
   if (/дорог|цен|выбрал|родн/.test(p)) return "💗";
@@ -123,8 +124,9 @@ function stickerFor(phrase){
   if (/вредин|странност|характер/.test(p)) return "😼";
   if (/награ|миллион|самая-самая/.test(p)) return "🎀";
   if (/обожаю|нрав|прекрас|чудо|прелест/.test(p)) return "💝";
-  return "✨";
-}
+
+  return "🐰";
+    }
 
 let lastComplimentIndex = -1;
 
