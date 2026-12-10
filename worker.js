@@ -1,3 +1,4 @@
+
 const BACKEND_ORIGIN = "https://svet-dlya-tebya-checker.kolaprokopenko8.workers.dev";
 
 export default {
@@ -12,12 +13,46 @@ export default {
       });
     }
 
-    // Диагностика соединения с основным чекером
+    // Диагностика опубликованного HTML
+    if (url.pathname === "/api/debug-html") {
+      try {
+        const response = await env.ASSETS.fetch(
+          new Request(
+            new URL("/index.html", request.url),
+            { method: "GET" }
+          )
+        );
+
+        const html = await response.text();
+
+        return Response.json({
+          diagnostic: "frontend-assets",
+          status: response.status,
+          hasNewHomeIntro: html.includes('class="home-intro"'),
+          hasNewComplimentCard: html.includes('class="compliment-card"'),
+          hasNewScheduleOverview: html.includes('class="schedule-overview"'),
+          hasCssV5: html.includes("style.css?v=5"),
+          htmlLength: html.length
+        });
+      } catch (error) {
+        return Response.json({
+          diagnostic: "frontend-assets",
+          ok: false,
+          error: String(error)
+        }, { status: 500 });
+      }
+    }
+
+    // Диагностика соединения с backend
     if (url.pathname === "/api/proxy-check") {
       try {
         const response = await fetch(
           BACKEND_ORIGIN + "/api/schedule",
-          { headers: { "Accept": "application/json" } }
+          {
+            headers: {
+              "Accept": "application/json"
+            }
+          }
         );
 
         const body = await response.text();
@@ -44,7 +79,9 @@ export default {
       );
 
       try {
-        return await fetch(new Request(backendUrl, request));
+        return await fetch(
+          new Request(backendUrl, request)
+        );
       } catch (error) {
         return Response.json({
           ok: false,
@@ -53,23 +90,6 @@ export default {
       }
     }
 
-    // Временная проверка опубликованного HTML
-if (url.pathname === "/api/debug-html") {
-  const response = await env.ASSETS.fetch(
-    new Request(new URL("/index.html", request.url))
-  );
-
-  const html = await response.text();
-
-  return Response.json({
-    status: response.status,
-    hasNewHomeIntro: html.includes('class="home-intro"'),
-    hasNewComplimentCard: html.includes('class="compliment-card"'),
-    hasNewScheduleOverview: html.includes('class="schedule-overview"'),
-    hasCssV5: html.includes("style.css?v=5"),
-    htmlLength: html.length
-  });
-    }
     // Статические файлы сайта
     return env.ASSETS.fetch(request);
   }
