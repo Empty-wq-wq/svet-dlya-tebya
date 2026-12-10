@@ -54,7 +54,7 @@ export default {
     }
 
     // Временная проверка опубликованного HTML
-if (url.pathname === "/debug-html") {
+if (url.pathname === "/api/debug-html") {
   const response = await env.ASSETS.fetch(
     new Request(new URL("/index.html", request.url))
   );
