@@ -16,12 +16,50 @@
   <div class="app-shell">
     <header class="app-header">
       <div class="brand-illustration" aria-hidden="true">
-        <svg viewBox="0 0 96 104" role="img">
-          <path d="M29 40c0-17 9-29 23-29s23 12 23 29c0 11-5 18-12 25-4 4-5 8-5 13H46c0-5-1-9-5-13-7-7-12-14-12-25Z" fill="#ffe36e" stroke="#e9a83b" stroke-width="3"/>
-          <path d="M43 78h18m-16 7h14m-11 7h8" stroke="#d58b39" stroke-width="4" stroke-linecap="round"/>
-          <path d="M48 2v-0m-31 16-8-7m78 7 8-7M13 48H3m90 0H83" stroke="#f2bd55" stroke-width="4" stroke-linecap="round"/>
-          <path d="M42 43c2-3 5-3 7 0m5 0c2-3 5-3 7 0M47 52q5 5 10 0" fill="none" stroke="#a96846" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bulbGlow">
+      <stop offset="0%" stop-color="#fffbd8"/>
+      <stop offset="65%" stop-color="#ffe77b"/>
+      <stop offset="100%" stop-color="#ffbf52"/>
+    </radialGradient>
+    <linearGradient id="bulbGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffde7"/>
+      <stop offset="55%" stop-color="#ffe36b"/>
+      <stop offset="100%" stop-color="#ffb83f"/>
+    </linearGradient>
+    <linearGradient id="bulbHeart" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff9cbd"/>
+      <stop offset="100%" stop-color="#ed347a"/>
+    </linearGradient>
+  </defs>
+
+  <g stroke="#ffb84f" stroke-width="5" stroke-linecap="round">
+    <path d="M60 5V17"/>
+    <path d="M27 17L35 27"/>
+    <path d="M12 49L24 52"/>
+    <path d="M93 27L101 17"/>
+    <path d="M96 52L108 49"/>
+  </g>
+
+  <circle cx="60" cy="55" r="37" fill="#ffe5a0" opacity=".35"/>
+
+  <path d="M60 22C40 22 29 38 29 56C29 70 39 78 46 88H74C81 78 91 70 91 56C91 38 80 22 60 22Z"
+    fill="url(#bulbGlass)" stroke="#d99a3f" stroke-width="3"/>
+
+  <path d="M39 53C39 41 47 31 60 31C73 31 81 41 81 53"
+    fill="none" stroke="#fff9d6" stroke-width="5" stroke-linecap="round"/>
+
+  <path d="M60 51C47 36 39 55 60 72C81 55 73 36 60 51Z"
+    fill="url(#bulbHeart)" stroke="#e94d88" stroke-width="2"/>
+
+  <path d="M48 88H72V95H48Z" fill="#d94b83"/>
+  <path d="M49 96H71V102H49Z" fill="#bd326c"/>
+  <path d="M52 103H68L65 109H55Z" fill="#a92b61"/>
+
+  <path d="M49 91H71 M51 99H69"
+    stroke="#ffb5ce" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
         <span class="brand-heart">♥</span>
       </div>
       <div class="brand-copy">
