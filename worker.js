@@ -53,6 +53,23 @@ export default {
       }
     }
 
+    // Временная проверка опубликованного HTML
+if (url.pathname === "/debug-html") {
+  const response = await env.ASSETS.fetch(
+    new Request(new URL("/index.html", request.url))
+  );
+
+  const html = await response.text();
+
+  return Response.json({
+    status: response.status,
+    hasNewHomeIntro: html.includes('class="home-intro"'),
+    hasNewComplimentCard: html.includes('class="compliment-card"'),
+    hasNewScheduleOverview: html.includes('class="schedule-overview"'),
+    hasCssV5: html.includes("style.css?v=5"),
+    htmlLength: html.length
+  });
+    }
     // Статические файлы сайта
     return env.ASSETS.fetch(request);
   }
