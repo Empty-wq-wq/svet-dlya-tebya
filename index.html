@@ -4,30 +4,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fff1f6">
+  <meta name="theme-color" content="#fff0f5">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Свет для тебя">
+
   <title>Свет для тебя</title>
+
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="stylesheet" href="./style.css?v=3">
 </head>
 
 <body>
   <div class="app-shell">
 
-    <!-- Шапка -->
     <header class="topbar">
-      <div class="brand-mark" aria-hidden="true">☀</div>
+      <div class="brand-mark" aria-hidden="true">
+        <span>☀</span>
+      </div>
 
       <div class="brand-copy">
-        <p class="eyebrow">МОЁ СОЛНЫШКО</p>
+        <p class="eyebrow">ТВОЁ МАЛЕНЬКОЕ ПРИЛОЖЕНИЕ</p>
         <h1>Свет для тебя</h1>
+        <p class="brand-subtitle">Тепло даже в пасмурные дни</p>
       </div>
 
       <button id="refresh-button" class="icon-button" type="button" aria-label="Обновить">
-        ↻
+        <span aria-hidden="true">↻</span>
       </button>
     </header>
 
@@ -42,31 +46,61 @@
       <!-- ГЛАВНАЯ -->
       <section id="view-home" class="app-view active">
 
+        <div class="home-intro">
+          <span class="intro-decoration" aria-hidden="true">✦</span>
+          <p class="eyebrow">ТЫ — МОЙ ЛУЧИК СВЕТА</p>
+          <h2>Пусть сегодня<br>будет хороший день</h2>
+          <p>А мы позаботимся о том, чтобы ты знала, когда будет свет.</p>
+        </div>
+
+        <!-- Статус электричества -->
         <article id="current-status-card" class="hero-card">
-          <div class="hero-decoration" aria-hidden="true">✦</div>
 
-          <p class="eyebrow hero-eyebrow">ТЫ — МОЙ ЛУЧИК СВЕТА</p>
-
-          <h2 id="current-status">Загружаем расписание</h2>
-
-          <p id="current-status-description" class="hero-description">
-            Получаем актуальные данные
-          </p>
-
-          <div id="current-status-icon" class="status-symbol" aria-hidden="true">
-            ☀️
+          <div class="hero-topline">
+            <span class="hero-label">
+              <span class="hero-label-dot"></span>
+              ЭЛЕКТРОЭНЕРГИЯ
+            </span>
+            <span class="hero-decoration" aria-hidden="true">✧</span>
           </div>
+
+          <div class="hero-status-content">
+            <div class="hero-status-copy">
+              <p class="hero-caption">Текущий статус</p>
+              <h2 id="current-status">Загружаем расписание</h2>
+              <p id="current-status-description" class="hero-description">
+                Получаем актуальные данные
+              </p>
+            </div>
+
+            <div id="current-status-icon" class="status-symbol" aria-hidden="true">
+              ☀️
+            </div>
+          </div>
+
+          <div class="hero-bottom">
+            <span>Группа 12.1</span>
+            <span>Кривой Рог</span>
+          </div>
+
         </article>
 
-        <!-- Комплимент -->
+        <!-- Карточка-комплимент -->
         <article class="compliment-card">
-          <div class="compliment-heading">♡ Важное напоминание ♡</div>
+
+          <div class="compliment-top">
+            <span class="compliment-heading">♡ Важное напоминание ♡</span>
+            <span class="compliment-top-spark" aria-hidden="true">✦</span>
+          </div>
 
           <div class="compliment-content">
-            <div class="compliment-sticker-wrap">
-              <span class="sticker-spark sticker-spark-one" aria-hidden="true">✦</span>
 
-              <div id="compliment-sticker" class="compliment-sticker" aria-hidden="true">🐰</div>
+            <div class="compliment-sticker-wrap">
+              <span class="sticker-spark sticker-spark-one" aria-hidden="true">✧</span>
+
+              <div id="compliment-sticker" class="compliment-sticker" aria-hidden="true">
+                🐰
+              </div>
 
               <span class="sticker-spark sticker-spark-two" aria-hidden="true">♡</span>
             </div>
@@ -80,6 +114,7 @@
                 Маленькое напоминание для тебя
               </span>
             </div>
+
           </div>
 
           <div class="compliment-footer">
@@ -88,19 +123,28 @@
 
           <span class="compliment-heart heart-one" aria-hidden="true">♡</span>
           <span class="compliment-heart heart-two" aria-hidden="true">✧</span>
+
         </article>
 
-        <!-- Сегодня и завтра -->
+        <!-- Расписание: сегодня и завтра -->
         <article class="schedule-overview card">
 
-          <div class="section-title-row">
-            <span class="section-title-icon" aria-hidden="true">◷</span>
-            <h3 class="schedule-overview-title">Расписание отключений</h3>
+          <div class="schedule-heading">
+            <div class="schedule-heading-icon" aria-hidden="true">◷</div>
+
+            <div>
+              <p class="eyebrow">ПЛАНИРУЙ СВОЙ ДЕНЬ</p>
+              <h3 class="schedule-overview-title">Расписание отключений</h3>
+            </div>
+
+            <span class="schedule-heading-spark" aria-hidden="true">✦</span>
           </div>
 
           <section class="schedule-day">
+
             <div class="schedule-day-head">
               <div>
+                <span class="day-overline">ТВОЙ ДЕНЬ</span>
                 <div class="card-heading">Сегодня</div>
                 <div id="today-date" class="date-big">—</div>
               </div>
@@ -113,11 +157,24 @@
             </div>
 
             <div id="today-timeline" class="timeline-track"></div>
+
+            <div class="timeline-labels">
+              <span>00:00</span>
+              <span>12:00</span>
+              <span>24:00</span>
+            </div>
+
           </section>
 
+          <div class="schedule-divider">
+            <span>✦</span>
+          </div>
+
           <section class="schedule-day schedule-day-tomorrow">
+
             <div class="schedule-day-head">
               <div>
+                <span class="day-overline">СЛЕДУЮЩИЙ ДЕНЬ</span>
                 <div class="card-heading">Завтра</div>
                 <div id="tomorrow-date" class="date-big">—</div>
               </div>
@@ -130,6 +187,13 @@
             </div>
 
             <div id="tomorrow-timeline" class="timeline-track"></div>
+
+            <div class="timeline-labels">
+              <span>00:00</span>
+              <span>12:00</span>
+              <span>24:00</span>
+            </div>
+
           </section>
 
           <p class="footnote">
@@ -137,6 +201,7 @@
           </p>
 
         </article>
+
       </section>
 
 
@@ -146,6 +211,7 @@
         <div class="section-head">
           <p class="eyebrow">ПОДРОБНО</p>
           <h2>График отключений</h2>
+          <p class="page-description">Посмотри интервалы на ближайшие дни.</p>
         </div>
 
         <div class="switch-row">
@@ -159,7 +225,11 @@
         </div>
 
         <article class="card detailed-card">
-          <div id="schedule-selected-date" class="date-big">—</div>
+
+          <div class="detail-card-heading">
+            <span class="eyebrow">ВЫБРАННАЯ ДАТА</span>
+            <div id="schedule-selected-date" class="date-big">—</div>
+          </div>
 
           <div id="detailed-timeline" class="timeline-track large"></div>
 
@@ -170,6 +240,7 @@
           </div>
 
           <div id="schedule-intervals" class="interval-list"></div>
+
         </article>
 
       </section>
@@ -181,6 +252,7 @@
         <div class="section-head">
           <p class="eyebrow">ПО ДНЯМ</p>
           <h2>Календарь</h2>
+          <p class="page-description">Расписание по доступным датам.</p>
         </div>
 
         <div id="calendar-list" class="stack-list">
@@ -196,6 +268,7 @@
         <div class="section-head">
           <p class="eyebrow">ЧТО ИЗМЕНИЛОСЬ</p>
           <h2>История и статистика</h2>
+          <p class="page-description">Следи за изменениями расписания.</p>
         </div>
 
         <div class="stats-grid">
@@ -235,10 +308,15 @@
         <div class="section-head">
           <p class="eyebrow">ВСЁ ПОД КОНТРОЛЕМ</p>
           <h2>Настройки</h2>
+          <p class="page-description">Управление приложением и уведомлениями.</p>
         </div>
 
         <article class="card setting-card">
-          <h3>Уведомления</h3>
+
+          <div class="setting-heading">
+            <span class="setting-icon" aria-hidden="true">♡</span>
+            <h3>Уведомления</h3>
+          </div>
 
           <p id="push-status" class="muted">
             Проверяем поддержку уведомлений…
@@ -255,10 +333,15 @@
           </button>
 
           <p id="push-hint" class="footnote"></p>
+
         </article>
 
         <article class="card setting-card">
-          <h3>Состояние приложения</h3>
+
+          <div class="setting-heading">
+            <span class="setting-icon" aria-hidden="true">◉</span>
+            <h3>Состояние приложения</h3>
+          </div>
 
           <p id="sw-status" class="muted">
             Service Worker: проверка…
@@ -271,15 +354,21 @@
           <p id="connection-status" class="muted">
             Соединение: —
           </p>
+
         </article>
 
         <article class="card setting-card">
-          <h3>Установка на iPhone</h3>
+
+          <div class="setting-heading">
+            <span class="setting-icon" aria-hidden="true">⌂</span>
+            <h3>Установка на iPhone</h3>
+          </div>
 
           <p>
             Открой приложение в Safari, нажми «Поделиться»,
             затем выбери «На экран Домой».
           </p>
+
         </article>
 
       </section>
@@ -287,32 +376,32 @@
     </main>
 
 
-    <!-- Нижняя навигация -->
+    <!-- НИЖНЯЯ НАВИГАЦИЯ -->
     <nav class="bottom-nav" aria-label="Основная навигация">
 
       <button class="nav-button active" data-view="home" type="button">
-        <span aria-hidden="true">⌂</span>
-        Главная
+        <span class="nav-icon" aria-hidden="true">⌂</span>
+        <span>Главная</span>
       </button>
 
       <button class="nav-button" data-view="schedule" type="button">
-        <span aria-hidden="true">◷</span>
-        График
+        <span class="nav-icon" aria-hidden="true">◷</span>
+        <span>График</span>
       </button>
 
       <button class="nav-button" data-view="calendar" type="button">
-        <span aria-hidden="true">▦</span>
-        Календарь
+        <span class="nav-icon" aria-hidden="true">▦</span>
+        <span>Календарь</span>
       </button>
 
       <button class="nav-button" data-view="history" type="button">
-        <span aria-hidden="true">♡</span>
-        История
+        <span class="nav-icon" aria-hidden="true">♡</span>
+        <span>История</span>
       </button>
 
       <button class="nav-button" data-view="settings" type="button">
-        <span aria-hidden="true">⚙</span>
-        Настройки
+        <span class="nav-icon" aria-hidden="true">⚙</span>
+        <span>Настройки</span>
       </button>
 
     </nav>
