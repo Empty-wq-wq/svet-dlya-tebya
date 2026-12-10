@@ -909,3 +909,36 @@ hr {
     transition-duration: .01ms !important;
   }
 }
+
+/* FIX: sticker proportions */
+.compliment-sticker-wrap {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 76px !important;
+  width: 76px !important;
+  height: 76px !important;
+  min-height: 76px !important;
+  overflow: hidden;
+}
+
+.compliment-sticker {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  line-height: 1 !important;
+  font-size: 39px !important;
+  transform: none !important;
+}
+
+.compliment-content {
+  align-items: center !important;
+  gap: 13px !important;
+}
+
+#daily-compliment {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  }
