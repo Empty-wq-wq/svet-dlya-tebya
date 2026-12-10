@@ -17,10 +17,7 @@ export default {
     if (url.pathname === "/api/debug-html") {
       try {
         const response = await env.ASSETS.fetch(
-          new Request(
-            new URL("/index.html", request.url),
-            { method: "GET" }
-          )
+          new Request(new URL("/index.html", request.url))
         );
 
         const html = await response.text();
@@ -28,15 +25,45 @@ export default {
         return Response.json({
           diagnostic: "frontend-assets",
           status: response.status,
+          contentType: response.headers.get("content-type"),
           hasNewHomeIntro: html.includes('class="home-intro"'),
           hasNewComplimentCard: html.includes('class="compliment-card"'),
-          hasNewScheduleOverview: html.includes('class="schedule-overview"'),
+          hasNewScheduleOverview: html.includes('class="schedule-overview'),
           hasCssV5: html.includes("style.css?v=5"),
           htmlLength: html.length
         });
       } catch (error) {
         return Response.json({
           diagnostic: "frontend-assets",
+          ok: false,
+          error: String(error)
+        }, { status: 500 });
+      }
+    }
+
+    // Диагностика CSS — новая проверка
+    if (url.pathname === "/api/debug-css") {
+      try {
+        const cssUrl = new URL("/style.css?v=5", request.url);
+        const response = await env.ASSETS.fetch(
+          new Request(cssUrl)
+        );
+
+        const body = await response.text();
+
+        return Response.json({
+          diagnostic: "css-assets",
+          status: response.status,
+          contentType: response.headers.get("content-type"),
+          bodyLength: body.length,
+          looksLikeCss: body.includes(":root") || body.includes("body {"),
+          looksLikeHtml: body.trimStart().startsWith("<!DOCTYPE html>") ||
+                         body.trimStart().startsWith("<html"),
+          bodyPreview: body.slice(0, 500)
+        });
+      } catch (error) {
+        return Response.json({
+          diagnostic: "css-assets",
           ok: false,
           error: String(error)
         }, { status: 500 });
