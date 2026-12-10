@@ -1,3 +1,4 @@
+
 (() => {
 "use strict";
 const API_BASE = "/api";
@@ -10,9 +11,7 @@ const dateKey = (d) => kyiv.format(d);
 const todayKey = dateKey(new Date());
 const plusDay = (key,n) => {const [y,m,d]=key.split("-").map(Number);const x=new Date(Date.UTC(y,m-1,d+n,12));return x.toISOString().slice(0,10)};
 const fmtDate = key => {const [y,m,d]=key.split("-").map(Number);return new Intl.DateTimeFormat("ru-RU",{timeZone:"Europe/Kyiv",day:"numeric",month:"long",weekday:"long"}).format(new Date(Date.UTC(y,m-1,d,12)))};
-
-function mins(t){return t.split(":").map(Number).reduce((h,m)=>h*60+m)}
-
+function mins(t){const [h,m]=t.split(":").map(Number);return h*60+m}
 const normSlots = slots => {
   if (!Array.isArray(slots)) return [];
 
@@ -38,7 +37,6 @@ const normSlots = slots => {
     .map(s => [toTime(s[0]), toTime(s[1])])
     .filter(([a, b]) => a !== null && b !== null && mins(b) > mins(a));
 };
-
 function validSchedule(d){return !!d&&d.ok===true&&String(d.operator??"")===OPERATOR_ID&&String(d.group??"")===GROUP_ID&&Array.isArray(d.schedules)&&d.schedules.every(r=>r&&typeof r==="object"&&typeof r.day==="string"&&typeof r.status==="string"&&Array.isArray(r.slots));}
 function validChanges(d){return !!d&&d.ok===true&&String(d.operator??"")===OPERATOR_ID&&String(d.group??"")===GROUP_ID&&Array.isArray(d.changes);}
 function rowFor(key){return schedule.find(x=>x.day===key)||null}
@@ -53,63 +51,100 @@ function renderCalendar(){const el=$("calendar-list");el.innerHTML="";schedule.s
 function renderHistory(){const el=$("history-list");el.innerHTML="";const c=changes.slice(0,10);$("stat-total").textContent=c.length;$("stat-added").textContent=c.filter(x=>x.kind==="added").length;$("stat-removed").textContent=c.filter(x=>x.kind==="removed").length;$("stat-changed").textContent=c.filter(x=>x.kind==="changed").length;if(!c.length){el.innerHTML='<div class="card empty">Изменений пока нет</div>';return;}c.forEach(x=>{const d=document.createElement("article");d.className="card history-row";const label={added:"Добавлены интервалы",removed:"Убраны интервалы",changed:"Изменён график"}[x.kind]||"Изменение";d.innerHTML=`<span><b>${label}</b><br><small>${x.day||""}</small></span><span>${x.detected_at?new Date(x.detected_at).toLocaleString("ru-RU"):""}</span>`;el.appendChild(d);});}
 function renderAll(){renderHome();renderDetailed();renderCalendar();renderHistory();}
 function setSync(text,state){$("sync-status").textContent=text;$("sync-indicator").className="dot "+(state||"");}
-
 async function loadData(){try{const [a,b]=await Promise.allSettled([fetch(API_BASE+"/schedule",{cache:"no-store"}),fetch(API_BASE+"/changes",{cache:"no-store"})]);if(a.status!=="fulfilled"||!a.value.ok)throw Error("Не удалось получить расписание");const sd=await a.value.json();if(!validSchedule(sd))throw Error("Ответ расписания не прошёл проверку");schedule=sd.schedules.map(r=>({...r,slots:normSlots(r.slots)}));lastSuccess=sd.last_success||null;if(b.status==="fulfilled"&&b.value.ok){const cd=await b.value.json();if(validChanges(cd))changes=cd.changes;}cached={schedule,changes,lastSuccess,savedAt:Date.now()};try{localStorage.setItem(CACHE_KEY,JSON.stringify(cached));}catch(e){}renderAll();const stamp=lastSuccess?new Date(lastSuccess).toLocaleTimeString("ru-RU",{timeZone:"Europe/Kyiv",hour:"2-digit",minute:"2-digit"}):"—";$("sync-time").textContent=stamp;$("settings-last-sync").textContent="Последняя синхронизация: "+(lastSuccess?new Date(lastSuccess).toLocaleString("ru-RU"):"неизвестно");setSync("Данные обновлены","online");}catch(e){setSync("Не удалось обновить данные","error");$("connection-status").textContent="Соединение: ошибка загрузки";if(!schedule.length)$("current-status-description").textContent="Нет связи с сервером. Проверьте подключение и попробуйте обновить.";}}
 function switchView(name){document.querySelectorAll(".app-view").forEach(x=>x.classList.toggle("active",x.id==="view-"+name));document.querySelectorAll(".nav-button").forEach(x=>x.classList.toggle("active",x.dataset.view===name));}
 document.querySelectorAll(".nav-button").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
 $("refresh-button").addEventListener("click",loadData);
 $("schedule-today-button").addEventListener("click",()=>{selectedDay=0;$("schedule-today-button").classList.add("active");$("schedule-tomorrow-button").classList.remove("active");renderDetailed();});
 $("schedule-tomorrow-button").addEventListener("click",()=>{selectedDay=1;$("schedule-tomorrow-button").classList.add("active");$("schedule-today-button").classList.remove("active");renderDetailed();});
-
-async function setupSW(){if(!("serviceWorker"in navigator)){$("sw-status").textContent="Service Worker не поддерживается";return false;}try{await navigator.serviceWorker.register("./sw.js");$("sw-status").textContent="Service Worker: активен";return true;}catch(e){$("sw-status").textContent="Service Worker: ошибка регистрации";return false;}}
+async function setupSW(){if(!("serviceWorker"in navigator)){$("sw-status").textContent="Service Worker не поддерживается";return;}try{await navigator.serviceWorker.register("./sw.js");$("sw-status").textContent="Service Worker: активен";}catch(e){$("sw-status").textContent="Service Worker: ошибка регистрации";}}
 function b64ToBytes(s){const p="=".repeat((4-s.length%4)%4);const b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(b,c=>c.charCodeAt(0));}
 
+// Проверяем подписку и показываем правильную кнопку.
 async function pushState(){
-  const supported="serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window;
-  $("push-status").textContent=supported?"Push-уведомления поддерживаются этим браузером":"Push-уведомления не поддерживаются";
-  $("notification-permission").textContent="Разрешение: "+("Notification"in window?Notification.permission:"недоступно");
+  const enable = $("enable-push-button");
+  const disable = $("disable-push-button");
+  const supported = "serviceWorker" in navigator &&
+                    "PushManager" in window &&
+                    "Notification" in window;
 
-  const enable=$("enable-push-button");
-  const disable=$("disable-push-button");
+  $("push-status").textContent = supported
+    ? "Push-уведомления поддерживаются этим браузером"
+    : "Push-уведомления не поддерживаются";
 
-  if(!supported){
-    $("push-hint").textContent="Этот браузер не поддерживает Push-уведомления";
-    enable.hidden=true;
-    disable.hidden=true;
+  $("notification-permission").textContent =
+    "Разрешение: " + ("Notification" in window ? Notification.permission : "недоступно");
+
+  if (!supported) {
+    if (enable) enable.hidden = true;
+    if (disable) disable.hidden = true;
     return;
   }
 
-  if(Notification.permission!=="granted"){
-    $("push-hint").textContent=Notification.permission==="denied"?"Уведомления запрещены в настройках браузера":"Уведомления ещё не включены";
-    enable.hidden=false;
-    disable.hidden=true;
+  if (Notification.permission !== "granted") {
+    if (enable) enable.hidden = false;
+    if (disable) disable.hidden = true;
     return;
   }
 
-  try{
-    const reg=await navigator.serviceWorker.ready;
-    const sub=await reg.pushManager.getSubscription();
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
 
-    enable.hidden=!!sub;
-    disable.hidden=!sub;
+    if (enable) enable.hidden = !!sub;
+    if (disable) disable.hidden = !sub;
 
-    $("push-hint").textContent=sub
-      ?"Уведомления включены ❤️"
-      :"Разрешение выдано, но подписка не оформлена. Нажми «Включить уведомления».";
-  }catch(e){
-    enable.hidden=false;
-    disable.hidden=true;
-    $("push-hint").textContent="Не удалось проверить подписку на уведомления";
+    $("push-status").textContent = sub
+      ? "Уведомления подключены ❤️"
+      : "Уведомления пока не включены";
+  } catch (e) {
+    if (enable) enable.hidden = false;
+    if (disable) disable.hidden = true;
   }
 }
 
-$("enable-push-button").addEventListener("click",async()=>{try{if(!( "Notification"in window)||!("serviceWorker"in navigator))throw Error("Браузер не поддерживает уведомления");if(!window.matchMedia("(display-mode: standalone)").matches&&!window.navigator.standalone){$("push-hint").textContent="Сначала установи приложение на экран «Домой» через Safari.";return;}const permission=await Notification.requestPermission();if(permission!=="granted")throw Error("Разрешение на уведомления не выдано");const reg=await navigator.serviceWorker.ready;const vr=await fetch(API_BASE+"/vapid");if(!vr.ok)throw Error("Не удалось получить ключ уведомлений");const vd=await vr.json();if(!vd.ok||!vd.publicKey)throw Error("Ключ уведомлений недоступен");let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64ToBytes(vd.publicKey)});const res=await fetch(API_BASE+"/subscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(sub)});if(!res.ok)throw Error("Не удалось сохранить подписку");await pushState();}catch(e){$("push-hint").textContent=e.message;}});
-$("disable-push-button").addEventListener("click",async()=>{try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await fetch(API_BASE+"/unsubscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({endpoint:sub.endpoint})});await sub.unsubscribe();}await pushState();$("push-hint").textContent="Подписка отключена";}catch(e){$("push-hint").textContent="Не удалось отключить подписку";}});
+$("enable-push-button").addEventListener("click",async()=>{try{if(!("Notification"in window)||!("serviceWorker"in navigator))throw Error("Браузер не поддерживает уведомления");if(!window.matchMedia("(display-mode: standalone)").matches&&!window.navigator.standalone){$("push-hint").textContent="Сначала установи приложение на экран «Домой» через Safari.";return;}const permission=await Notification.requestPermission();if(permission!=="granted")throw Error("Разрешение на уведомления не выдано");const reg=await navigator.serviceWorker.ready;const vr=await fetch(API_BASE+"/vapid");if(!vr.ok)throw Error("Не удалось получить ключ уведомлений");const vd=await vr.json();if(!vd.ok||!vd.publicKey)throw Error("Ключ уведомлений недоступен");let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64ToBytes(vd.publicKey)});const res=await fetch(API_BASE+"/subscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(sub)});if(!res.ok)throw Error("Не удалось сохранить подписку");$("push-hint").textContent="Уведомления включены ❤️";await pushState();}catch(e){$("push-hint").textContent=e.message;}});
+
+// Кнопки управления push: если кнопки отключения нет в HTML, создаём её рядом с включением.
+const enablePushButton = $("enable-push-button");
+if (enablePushButton && !$("disable-push-button")) {
+  const disableButton = document.createElement("button");
+  disableButton.id = "disable-push-button";
+  disableButton.type = "button";
+  disableButton.textContent = "Отключить уведомления";
+  disableButton.className = enablePushButton.className;
+  disableButton.style.marginTop = "10px";
+  enablePushButton.insertAdjacentElement("afterend", disableButton);
+}
+const disablePushButton = $("disable-push-button");
+if (disablePushButton) disablePushButton.addEventListener("click", async () => {
+  disablePushButton.disabled = true;
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    if (sub) {
+      const response = await fetch(API_BASE + "/unsubscribe", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ endpoint: sub.endpoint })
+      });
+      if (!response.ok) throw Error("Сервер не подтвердил удаление подписки");
+      const removed = await sub.unsubscribe();
+      if (!removed) throw Error("Браузер не смог отключить подписку");
+    }
+    $("push-hint").textContent = "Старая подписка отключена. Теперь можно включить уведомления заново ❤️";
+    await pushState();
+  } catch (e) {
+    $("push-hint").textContent = e.message || "Не удалось отключить подписку";
+  } finally {
+    disablePushButton.disabled = false;
+  }
+});
 window.addEventListener("online",()=>{$("connection-status").textContent="Соединение: есть";loadData();});
 window.addEventListener("offline",()=>$("connection-status").textContent="Соединение: нет");
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){loadData();pushState();}});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadData();});
 try{const raw=localStorage.getItem(CACHE_KEY);if(raw){cached=JSON.parse(raw);if(cached&&Array.isArray(cached.schedule)){schedule=cached.schedule;changes=Array.isArray(cached.changes)?cached.changes:[];lastSuccess=cached.lastSuccess;renderAll();setSync("Показаны сохранённые данные","");}}}catch(e){}
-setupSW().then(pushState);
+setupSW();pushState();
 $("connection-status").textContent=navigator.onLine?"Соединение: есть":"Соединение: нет";
 loadData();
 setInterval(()=>{if(!document.hidden)loadData();},300000);
