@@ -111,7 +111,7 @@ function stickerFor(phrase){
   if (/зай|лапочк/.test(p)) return "🐰";
   if (/голос|слуш|истори/.test(p)) return "🎧";
   if (/улыб|смеё|смеет|смея/.test(p)) return "😊";
-  if (/фото|смотр|глаз|красив|красот/.test(p)) return "🌷";
+  if (/фото|смотр|глаз|красив|красот/.test(p)) return "🎀";
   if (/сообщ|перепис|разговор|делишься|новост/.test(p)) return "💌";
   if (/дорог|цен|выбрал|родн/.test(p)) return "💗";
   if (/солныш|свет|день/.test(p)) return "🌞";
