@@ -3,19 +3,19 @@
 
 :root {
   color-scheme: light;
-  --bg: #fff0f5;
-  --pink: #ee82a8;
-  --pink-dark: #d96891;
+  --bg: #fff3f7;
+  --pink: #ed83a8;
+  --pink-dark: #d76591;
   --pink-light: #ffe4ed;
-  --pink-pale: #fff7fa;
-  --text: #503746;
-  --muted: #a38d98;
+  --pink-pale: #fff8fb;
+  --text: #493342;
+  --muted: #a38b98;
   --white: #fff;
-  --line: #f5e3eb;
+  --line: #f4e3eb;
   --green: #70bd9c;
   --yellow: #edc47e;
-  --shadow: 0 8px 25px rgba(183, 104, 137, .10);
-  --shadow-deep: 0 12px 30px rgba(183, 104, 137, .15);
+  --shadow: 0 8px 26px rgba(173, 103, 133, .09);
+  --shadow-strong: 0 13px 32px rgba(173, 103, 133, .14);
 }
 
 * {
@@ -35,9 +35,9 @@ body {
   color: var(--text);
   font-family: 'Nunito', sans-serif;
   background:
-    radial-gradient(ellipse at 0% 0%, #fff 0%, transparent 36%),
-    radial-gradient(ellipse at 100% 30%, #ffdae7 0%, transparent 38%),
-    linear-gradient(155deg, #fff5f8, #ffe8f0 55%, #fff0f5);
+    radial-gradient(ellipse at 5% 3%, rgba(255,255,255,.95), transparent 34%),
+    radial-gradient(ellipse at 100% 25%, rgba(255,211,228,.75), transparent 38%),
+    linear-gradient(155deg, #fff7fa 0%, #ffedf3 52%, #fff2f7 100%);
   background-attachment: fixed;
 }
 
@@ -47,7 +47,7 @@ button {
 }
 
 button:focus-visible {
-  outline: 3px solid rgba(238, 130, 168, .4);
+  outline: 3px solid rgba(237, 131, 168, .4);
   outline-offset: 3px;
 }
 
@@ -65,20 +65,21 @@ button:focus-visible {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 4px 2px 15px;
+  padding: 5px 2px 14px;
 }
 
 .brand-badge {
   display: grid;
   place-items: center;
-  flex: 0 0 49px;
-  width: 49px;
-  height: 49px;
-  border-radius: 17px;
+  flex: 0 0 50px;
+  width: 50px;
+  height: 50px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 18px;
   color: #fff;
-  font-size: 27px;
-  background: linear-gradient(145deg, #ffb2ca, #e979a1);
-  box-shadow: 0 6px 16px rgba(225, 105, 148, .23);
+  font-size: 28px;
+  background: linear-gradient(145deg, #ffb7ce, #e978a0);
+  box-shadow: 0 7px 17px rgba(225, 105, 148, .22);
 }
 
 .brand-copy {
@@ -92,15 +93,15 @@ button:focus-visible {
 
 .brand-copy h1 {
   margin: 0;
-  color: #513647;
-  font-size: 21px;
+  color: #503546;
+  font-size: 22px;
   line-height: 1.15;
   font-weight: 900;
-  letter-spacing: -.5px;
+  letter-spacing: -.6px;
 }
 
 .brand-subtitle {
-  margin: 3px 0 0;
+  margin: 4px 0 0;
   color: var(--muted);
   font-size: 11px;
   font-weight: 700;
@@ -110,36 +111,37 @@ button:focus-visible {
   color: #c17b98;
   font-size: 9px;
   font-weight: 900;
-  letter-spacing: 1.4px;
+  letter-spacing: 1.35px;
 }
 
 .refresh-button {
   display: grid;
   place-items: center;
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
-  border: 1px solid #f5dce6;
-  border-radius: 15px;
+  flex: 0 0 43px;
+  width: 43px;
+  height: 43px;
+  border: 1px solid #f3dce6;
+  border-radius: 16px;
   color: var(--pink-dark);
-  background: #fff;
-  box-shadow: 0 4px 12px rgba(183, 104, 137, .07);
-  font-size: 23px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 5px 14px rgba(183,104,137,.07);
+  font-size: 24px;
+  transition: transform .2s ease, background .2s ease;
 }
 
 .refresh-button:active {
-  transform: scale(.94);
+  transform: rotate(35deg) scale(.94);
 }
 
 .sync-line {
   display: flex;
   align-items: center;
   gap: 7px;
-  min-height: 20px;
-  padding: 0 4px 16px;
+  min-height: 22px;
+  padding: 0 5px 16px;
   color: var(--muted);
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .dot,
@@ -150,14 +152,14 @@ button:focus-visible {
   height: 7px;
   border-radius: 50%;
   background: #83c8a9;
-  box-shadow: 0 0 0 3px rgba(131, 200, 169, .15);
+  box-shadow: 0 0 0 3px rgba(131,200,169,.15);
 }
 
 /* VIEWS */
 
 .app-view {
   display: none;
-  animation: pageIn .25s ease both;
+  animation: pageIn .28s ease both;
 }
 
 .app-view.active {
@@ -165,8 +167,14 @@ button:focus-visible {
 }
 
 @keyframes pageIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* HOME INTRO */
@@ -174,40 +182,74 @@ button:focus-visible {
 .home-intro {
   position: relative;
   overflow: hidden;
-  padding: 8px 4px 20px;
+  min-height: 190px;
+  padding: 22px 21px 23px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 27px;
+  background:
+    radial-gradient(circle at 91% 18%, rgba(255,255,255,.75) 0 34px, transparent 35px),
+    linear-gradient(135deg, #fff 0%, #fff0f5 54%, #ffdfeb 100%);
+  box-shadow: var(--shadow);
+}
+
+.home-intro::before {
+  content: "♡";
+  position: absolute;
+  right: 15px;
+  bottom: -34px;
+  color: rgba(224,111,151,.12);
+  font-size: 125px;
+  line-height: 1;
+  transform: rotate(-13deg);
+  pointer-events: none;
+}
+
+.home-intro::after {
+  content: "✦";
+  position: absolute;
+  top: 21px;
+  right: 24px;
+  color: #e9a1ba;
+  font-size: 21px;
+  pointer-events: none;
 }
 
 .intro-label {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 7px;
-  margin-bottom: 9px;
+  margin-bottom: 11px;
   color: var(--pink-dark);
   font-size: 10px;
   font-weight: 900;
-  letter-spacing: 1.35px;
+  letter-spacing: 1.2px;
 }
 
 .intro-spark {
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .home-intro h2 {
   position: relative;
   z-index: 1;
-  max-width: 360px;
+  max-width: 330px;
   margin: 0;
-  color: #543748;
-  font-size: clamp(27px, 7.5vw, 33px);
-  line-height: 1.12;
+  color: #533748;
+  font-size: clamp(28px, 7.5vw, 34px);
+  line-height: 1.1;
   font-weight: 900;
-  letter-spacing: -.9px;
+  letter-spacing: -1px;
 }
 
 .home-intro p {
-  max-width: 340px;
-  margin: 9px 0 0;
-  color: #9e8793;
+  position: relative;
+  z-index: 1;
+  max-width: 290px;
+  margin: 11px 0 0;
+  color: #987f8d;
   font-size: 12px;
   line-height: 1.55;
   font-weight: 700;
@@ -215,10 +257,11 @@ button:focus-visible {
 
 .intro-heart {
   position: absolute;
-  right: 7px;
-  bottom: 10px;
-  color: rgba(235, 133, 168, .24);
-  font-size: 57px;
+  right: 20px;
+  bottom: 12px;
+  z-index: 1;
+  color: rgba(224,111,151,.3);
+  font-size: 42px;
   transform: rotate(12deg);
 }
 
@@ -227,21 +270,23 @@ button:focus-visible {
 .hero-card {
   position: relative;
   overflow: hidden;
-  padding: 19px;
+  padding: 20px;
   margin-bottom: 16px;
   border: 1px solid rgba(255,255,255,.9);
-  border-radius: 26px;
-  background: linear-gradient(135deg, #fff 0%, #fff7fa 55%, #ffe6ef 100%);
-  box-shadow: var(--shadow-deep);
+  border-radius: 27px;
+  background:
+    radial-gradient(circle at 100% 100%, rgba(255,220,234,.8), transparent 48%),
+    linear-gradient(135deg, #fff 0%, #fff8fb 48%, #ffebf2 100%);
+  box-shadow: var(--shadow-strong);
 }
 
 .hero-card::after {
   content: "♡";
   position: absolute;
-  right: 5px;
-  bottom: -42px;
-  color: rgba(235, 133, 168, .10);
-  font-size: 130px;
+  right: 1px;
+  bottom: -43px;
+  color: rgba(235,133,168,.10);
+  font-size: 132px;
   line-height: 1;
   pointer-events: none;
 }
@@ -252,29 +297,30 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 15px;
+  margin-bottom: 17px;
 }
 
 .status-label {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   color: #b67d94;
   font-size: 10px;
   font-weight: 900;
-  letter-spacing: 1.2px;
+  letter-spacing: 1.15px;
 }
 
 .status-indicator {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: #e990ae;
+  background: #83c9aa;
+  box-shadow: 0 0 0 4px rgba(131,201,170,.15);
 }
 
 .status-decoration {
   color: #eaa4bc;
-  font-size: 20px;
+  font-size: 21px;
 }
 
 .status-main {
@@ -292,7 +338,7 @@ button:focus-visible {
 }
 
 .status-caption {
-  margin: 0 0 4px;
+  margin: 0 0 5px;
   color: #a88d99;
   font-size: 10px;
   font-weight: 800;
@@ -301,10 +347,10 @@ button:focus-visible {
 #current-status {
   margin: 0;
   color: #533849;
-  font-size: 23px;
+  font-size: 24px;
   line-height: 1.2;
   font-weight: 900;
-  letter-spacing: -.5px;
+  letter-spacing: -.6px;
   overflow-wrap: anywhere;
 }
 
@@ -319,13 +365,14 @@ button:focus-visible {
 .status-symbol {
   display: grid;
   place-items: center;
-  flex: 0 0 62px;
-  width: 62px;
-  height: 62px;
-  border-radius: 21px;
-  background: #fff;
-  box-shadow: 0 5px 16px rgba(183, 104, 137, .10);
-  font-size: 30px;
+  flex: 0 0 66px;
+  width: 66px;
+  height: 66px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 23px;
+  background: linear-gradient(145deg, #fff, #fff0f5);
+  box-shadow: 0 6px 17px rgba(183,104,137,.1);
+  font-size: 32px;
 }
 
 .status-location {
@@ -334,9 +381,9 @@ button:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 16px;
-  margin-top: 16px;
+  margin-top: 17px;
   padding-top: 12px;
-  border-top: 1px solid #f4e3e9;
+  border-top: 1px solid #f3e1e9;
   color: #a18b96;
   font-size: 10px;
   font-weight: 800;
@@ -347,23 +394,25 @@ button:focus-visible {
 .compliment-card {
   position: relative;
   overflow: hidden;
-  padding: 17px;
+  padding: 18px;
   margin-bottom: 17px;
   border: 1px solid rgba(255,255,255,.95);
-  border-radius: 25px;
-  background: linear-gradient(145deg, #fff 0%, #fff7fa 100%);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 100% 0%, #ffe9f1 0 75px, transparent 76px),
+    linear-gradient(145deg, #fff 0%, #fff9fb 100%);
   box-shadow: var(--shadow);
 }
 
 .compliment-card::before {
   content: "";
   position: absolute;
-  top: -45px;
   right: -40px;
-  width: 125px;
-  height: 125px;
+  bottom: -70px;
+  width: 145px;
+  height: 145px;
   border-radius: 50%;
-  background: #ffe9f1;
+  background: rgba(255,224,235,.45);
 }
 
 .compliment-header {
@@ -373,11 +422,11 @@ button:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 15px;
 }
 
 .compliment-overline {
-  margin: 0 0 3px;
+  margin: 0 0 4px;
   color: #c18ba0;
   font-size: 8px;
   font-weight: 900;
@@ -387,13 +436,13 @@ button:focus-visible {
 .compliment-heading {
   margin: 0;
   color: #d36f96;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 900;
 }
 
 .compliment-header-spark {
   color: #e99bb6;
-  font-size: 20px;
+  font-size: 21px;
 }
 
 .compliment-content {
@@ -408,13 +457,15 @@ button:focus-visible {
   position: relative;
   display: grid;
   place-items: center;
-  flex: 0 0 82px;
-  width: 82px;
-  height: 82px;
-  min-height: 82px;
+  flex: 0 0 88px;
+  width: 88px;
+  height: 88px;
+  min-height: 88px;
   overflow: hidden;
-  border-radius: 23px;
-  background: linear-gradient(145deg, #fff0f5, #ffe3ed);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 25px;
+  background: linear-gradient(145deg, #fff0f5, #ffe2ed);
+  box-shadow: inset 0 2px 8px rgba(226,130,164,.08);
 }
 
 .compliment-sticker {
@@ -424,7 +475,7 @@ button:focus-visible {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  font-size: 41px;
+  font-size: 43px;
   line-height: 1;
 }
 
@@ -469,10 +520,10 @@ button:focus-visible {
 
 .compliment-decoration {
   position: absolute;
-  right: 12px;
-  bottom: -22px;
-  color: rgba(235, 133, 168, .12);
-  font-size: 75px;
+  right: 13px;
+  bottom: -24px;
+  color: rgba(235,133,168,.12);
+  font-size: 76px;
   pointer-events: none;
 }
 
@@ -480,14 +531,14 @@ button:focus-visible {
   display: none !important;
 }
 
-/* SCHEDULE OVERVIEW */
+/* SCHEDULE OVERVIEW AND CARDS */
 
 .schedule-overview,
 .card {
-  padding: 17px;
+  padding: 18px;
   margin-bottom: 16px;
-  border: 1px solid rgba(255,255,255,.95);
-  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,.96);
+  border-radius: 25px;
   background: rgba(255,255,255,.94);
   box-shadow: var(--shadow);
 }
@@ -496,7 +547,7 @@ button:focus-visible {
   display: flex;
   align-items: center;
   gap: 11px;
-  margin-bottom: 14px;
+  margin-bottom: 13px;
 }
 
 .schedule-icon,
@@ -504,12 +555,13 @@ button:focus-visible {
 .setting-icon {
   display: grid;
   place-items: center;
-  flex: 0 0 40px;
-  width: 40px;
-  height: 40px;
-  border-radius: 15px;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #f8e6ed;
+  border-radius: 16px;
   color: #d87599;
-  background: #fff0f5;
+  background: linear-gradient(145deg, #fff7fa, #ffeaf1);
   font-size: 21px;
 }
 
@@ -531,7 +583,7 @@ button:focus-visible {
 
 .schedule-header-spark {
   color: #e8a1b9;
-  font-size: 19px;
+  font-size: 20px;
 }
 
 .schedule-day {
@@ -552,7 +604,7 @@ button:focus-visible {
 .day-title-group h3 {
   margin: 2px 0;
   color: #604253;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 900;
 }
 
@@ -572,7 +624,7 @@ button:focus-visible {
 }
 
 .day-tag {
-  padding: 6px 10px;
+  padding: 7px 11px;
   border-radius: 20px;
   color: #bd6689;
   background: #fff0f5;
@@ -603,9 +655,9 @@ button:focus-visible {
   display: flex;
   gap: 3px;
   width: 100%;
-  min-height: 13px;
+  min-height: 14px;
   overflow: hidden;
-  margin: 9px 0;
+  margin: 10px 0;
   border-radius: 20px;
   background: #f5edf1;
 }
@@ -615,13 +667,13 @@ button:focus-visible {
 #tomorrow-timeline > *,
 #detailed-timeline > * {
   min-width: 2px;
-  min-height: 13px;
+  min-height: 14px;
   border-radius: 5px;
 }
 
 .timeline-seg,
 .timeline-segment {
-  min-height: 13px;
+  min-height: 14px;
   border-radius: 5px;
   background: #83c9aa;
 }
@@ -674,7 +726,7 @@ button:focus-visible {
 /* INNER PAGE HEADINGS */
 
 .page-heading {
-  padding: 8px 3px 18px;
+  padding: 9px 3px 19px;
 }
 
 .page-heading .eyebrow {
@@ -684,10 +736,10 @@ button:focus-visible {
 .page-heading h2 {
   margin: 0;
   color: #56394a;
-  font-size: 26px;
+  font-size: 27px;
   line-height: 1.15;
   font-weight: 900;
-  letter-spacing: -.6px;
+  letter-spacing: -.7px;
 }
 
 .page-heading p:last-child {
@@ -705,29 +757,32 @@ button:focus-visible {
   gap: 7px;
   padding: 5px;
   margin-bottom: 14px;
+  border: 1px solid rgba(255,255,255,.9);
   border-radius: 17px;
-  background: rgba(255,255,255,.78);
+  background: rgba(255,255,255,.75);
+  box-shadow: 0 4px 12px rgba(183,104,137,.04);
 }
 
 .switch-row button {
   flex: 1;
-  min-height: 39px;
+  min-height: 40px;
   border: 0;
   border-radius: 12px;
   color: #a38c98;
   background: transparent;
   font-size: 12px;
   font-weight: 900;
+  transition: background .2s ease, color .2s ease;
 }
 
 .switch-row button.active {
   color: #fff;
   background: linear-gradient(135deg, #f3a0bc, #e879a0);
-  box-shadow: 0 4px 10px rgba(225, 105, 148, .18);
+  box-shadow: 0 4px 11px rgba(225,105,148,.2);
 }
 
 .detailed-card {
-  padding: 18px;
+  padding: 19px;
 }
 
 .detail-heading {
@@ -811,10 +866,10 @@ button:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 13px 14px;
+  padding: 14px;
   border: 1px solid #f5e7ed;
-  border-radius: 17px;
-  background: #fff;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fff, #fffafd);
 }
 
 .interval-row strong,
@@ -861,36 +916,36 @@ button:focus-visible {
   background: #fff5e3;
 }
 
-/* HISTORY */
+/* CALENDAR AND HISTORY */
 
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 15px;
+  gap: 11px;
+  margin-bottom: 16px;
 }
 
 .stat-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 105px;
-  padding: 14px;
-  border: 1px solid #f6e5ec;
-  border-radius: 19px;
-  background: #fff;
-  box-shadow: 0 5px 15px rgba(183,104,137,.06);
+  min-height: 112px;
+  padding: 15px;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 21px;
+  background: linear-gradient(145deg, #fff, #fff7fa);
+  box-shadow: var(--shadow);
 }
 
 .stat-icon {
   color: #df86a5;
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .stat-card b {
   margin-top: 3px;
   color: #d36f96;
-  font-size: 24px;
+  font-size: 25px;
   font-weight: 900;
 }
 
@@ -903,7 +958,7 @@ button:focus-visible {
 /* SETTINGS */
 
 .setting-card {
-  padding: 17px;
+  padding: 18px;
 }
 
 .setting-heading {
@@ -931,25 +986,31 @@ button:focus-visible {
 .secondary-button {
   display: block;
   width: 100%;
-  min-height: 43px;
+  min-height: 44px;
   margin-top: 11px;
   padding: 10px 14px;
   border: 0;
-  border-radius: 14px;
+  border-radius: 15px;
   font-size: 12px;
   font-weight: 900;
+  transition: transform .18s ease, filter .18s ease;
 }
 
 .primary-button {
   color: #fff;
   background: linear-gradient(135deg, #f3a0bc, #e879a0);
-  box-shadow: 0 5px 12px rgba(225,105,148,.16);
+  box-shadow: 0 5px 13px rgba(225,105,148,.18);
 }
 
 .secondary-button {
   color: #c56c8e;
   background: #fff0f5;
   border: 1px solid #f7dce6;
+}
+
+.primary-button:active,
+.secondary-button:active {
+  transform: scale(.98);
 }
 
 [hidden] {
@@ -961,11 +1022,11 @@ button:focus-visible {
 .empty,
 .empty-state,
 .empty-message {
-  padding: 20px 15px;
+  padding: 21px 15px;
   border: 1px dashed #efd7e1;
-  border-radius: 18px;
+  border-radius: 19px;
   color: #a58d99;
-  background: rgba(255,255,255,.7);
+  background: rgba(255,255,255,.75);
   text-align: center;
   font-size: 11px;
   line-height: 1.5;
@@ -982,11 +1043,11 @@ button:focus-visible {
   left: 0;
   display: flex;
   justify-content: center;
-  gap: 3px;
-  padding: 9px 9px calc(9px + env(safe-area-inset-bottom));
-  border-top: 1px solid rgba(245,220,231,.95);
-  background: rgba(255,255,255,.95);
-  box-shadow: 0 -7px 25px rgba(177,102,132,.08);
+  gap: 4px;
+  padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(245,220,231,.9);
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 -7px 25px rgba(177,102,132,.09);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -999,7 +1060,7 @@ button:focus-visible {
   justify-content: center;
   gap: 3px;
   min-width: 0;
-  min-height: 49px;
+  min-height: 50px;
   padding: 4px 2px;
   border: 0;
   border-radius: 15px;
@@ -1007,11 +1068,12 @@ button:focus-visible {
   background: transparent;
   font-size: 9px;
   font-weight: 900;
+  transition: color .18s ease, background .18s ease, transform .18s ease;
 }
 
 .nav-icon {
   display: block;
-  font-size: 20px;
+  font-size: 21px;
   line-height: 1.2;
 }
 
@@ -1021,7 +1083,7 @@ button:focus-visible {
 }
 
 .nav-button:active {
-  transform: scale(.96);
+  transform: scale(.95);
 }
 
 /* RESPONSIVE */
@@ -1032,8 +1094,13 @@ button:focus-visible {
     padding-left: 13px;
   }
 
+  .home-intro {
+    min-height: 180px;
+    padding: 20px 17px;
+  }
+
   .home-intro h2 {
-    font-size: 27px;
+    font-size: 28px;
   }
 
   .hero-card,
@@ -1045,14 +1112,14 @@ button:focus-visible {
   }
 
   .compliment-sticker-wrap {
-    flex-basis: 72px;
-    width: 72px;
-    height: 72px;
-    min-height: 72px;
+    flex-basis: 74px;
+    width: 74px;
+    height: 74px;
+    min-height: 74px;
   }
 
   .compliment-sticker {
-    font-size: 37px;
+    font-size: 38px;
   }
 
   .compliment-content {
@@ -1066,6 +1133,10 @@ button:focus-visible {
 
   #current-status {
     font-size: 21px;
+  }
+
+  .brand-copy h1 {
+    font-size: 20px;
   }
 }
 
