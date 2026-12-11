@@ -160,11 +160,11 @@ main { display: block; }
   position: relative;
   padding: 5px 16px 6px;
   color: #a93665;
-  background: linear-gradient(145deg, #fff0f5 0%, #ffe3ed 100%);
-  border: 1px solid rgba(255, 255, 255, .95);
+  background: #fff;
+  border: 1px solid rgba(255, 255, 255, .98);
   border-radius: 25px;
   box-shadow:
-    0 12px 26px rgba(205, 91, 137, .16),
+    0 12px 26px rgba(205, 91, 137, .13),
     inset 0 1px 0 rgba(255, 255, 255, .95);
 }
 
@@ -194,8 +194,8 @@ main { display: block; }
   height: 25px;
   margin: -8px auto 7px;
   padding: 0 20px;
-  color: #df3978;
-  background: #fff;
+  color: #bd3f70;
+  background: #ffd1e2;
   border: 1px solid rgba(255, 255, 255, .95);
   border-top: 0;
   border-radius: 0 0 18px 18px;
