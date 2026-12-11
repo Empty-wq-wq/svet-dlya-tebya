@@ -296,10 +296,10 @@ main { display: block; }
 
 .compliment-sticker-wrap {
   position: relative;
-  width: 47%;
-  min-width: 145px;
-  height: 145px;
-  flex: 0 0 47%;
+  width: 40%;
+  min-width: 112px;
+  height: 110px;
+  flex: 0 0 40%;
   display: grid;
   place-items: center;
   border-radius: 22px;
@@ -342,7 +342,8 @@ main { display: block; }
 .compliment-copy {
   flex: 1;
   min-width: 0;
-  padding: 0 3px 0 0;
+  padding: 0 9px 0 0;
+  box-sizing: border-box;
 }
 
 .compliment-text {
