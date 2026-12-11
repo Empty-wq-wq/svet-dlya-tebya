@@ -95,6 +95,37 @@ button { font: inherit; }
   letter-spacing: 1px;
   text-align: center;
 }
+
+.refresh-button {
+  width: 66px;
+  height: 66px;
+  flex: 0 0 66px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .95);
+  border-radius: 23px;
+  color: #df3978;
+  background: linear-gradient(145deg, #fffafd 0%, #ffe4ef 100%);
+  box-shadow:
+    0 7px 17px rgba(205, 91, 137, .2),
+    inset 0 2px 3px rgba(255, 255, 255, .95),
+    inset 0 -2px 5px rgba(239, 157, 190, .12);
+  font-size: 43px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.refresh-button:active {
+  transform: scale(.93);
+  box-shadow:
+    0 3px 8px rgba(205, 91, 137, .16),
+    inset 0 2px 5px rgba(220, 125, 163, .15);
+}
+
 .sync-line #sync-time { margin-left: auto; font-variant-numeric: tabular-nums; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: #e8bb7e; box-shadow: 0 0 0 3px rgba(232,187,126,.15); }
 .dot.online { background: #72c99b; box-shadow: 0 0 0 3px rgba(114,201,155,.16); }
