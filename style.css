@@ -442,7 +442,7 @@ main { display: block; }
   font-weight: 900;
   letter-spacing: .3px;
 }
-.schedule-overview { margin-top: 0px; padding: 2px 9px 3px; border-radius: 19px; background: rgba(255,255,255,.94); }
+.schedule-overview { margin-top: 0px; padding: 2px 9px 3px; border-radius: 19px; background: linear-gradient(145deg, #ffe1ec 0%, #ffedf3 55%, #fff3f7 100%); }
 .schedule-header { display: flex; align-items: center; gap: 4px; margin: 0 0 0; margin-bottom: 13px; }
 .schedule-title-icon { width: 41px; height: 41px; flex: 0 0 41px; display: grid; place-items: center; border-radius: 14px; color: #dc7398; background: #ffedf3; font-size: 22px; }
 .schedule-header h3 { margin: 0; font-size: 15px; color: #684456; font-size: 16px; font-weight: 900; }
