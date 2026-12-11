@@ -276,7 +276,7 @@ main { display: block; }
 .compliment-card {
   margin-top: 9px;
   padding: 9px 12px 0;
-  background: linear-gradient(145deg, #ffeaf2 0%, #fff 0%, #fff8fb 100%);
+  background: linear-gradient(145deg, #ffe1ec 0%, #ffedf3 55%, #fff3f7 100%);
   border: 1px solid rgba(255, 255, 255, .95);
   box-shadow: 0 12px 26px rgba(205, 91, 137, .16), inset 0 1px 0 rgba(255, 255, 255, .95);
 }.compliment-card::before,
@@ -841,3 +841,7 @@ main { display: block; }
     margin-left: 60px;
   }
 }
+.compliment-card {
+  outline: 1.5px dashed rgba(218, 112, 151, .48);
+  outline-offset: -9px;
+  }
