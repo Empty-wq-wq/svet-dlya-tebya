@@ -461,25 +461,75 @@ main { display: block; }
 .bottom-nav {
   position: fixed;
   z-index: 20;
-  left: 50%; bottom: 0;
+  left: 50%;
+  bottom: 0;
   transform: translateX(-50%);
   display: flex;
   align-items: stretch;
   justify-content: space-around;
   width: min(100%, 520px);
-  padding: 9px 9px calc(10px + env(safe-area-inset-bottom));
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
   border: 1px solid rgba(255,255,255,.95);
   border-bottom: 0;
-  border-radius: 23px 23px 0 0;
-  background: rgba(255,253,254,.96);
-  box-shadow: 0 -8px 28px rgba(174,102,132,.12);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  border-radius: 18px 18px 0 0;
+  background: #fff1f6;
+  box-shadow: 0 -2px 12px rgba(180,60,110,.12);
 }
-.nav-button { min-width: 0; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 5px 2px 4px; border: 0; border-radius: 15px; color: #b39aa5; background: transparent; font-size: 9px; font-weight: 800; cursor: pointer; }
-.nav-icon { display: grid; place-items: center; width: 31px; height: 29px; border-radius: 11px; font-size: 21px; line-height: 1; }
-.nav-button.active { color: #d65e8b; }
-.nav-button.active .nav-icon { color: #d65e8b; background: #ffe8f0; box-shadow: inset 0 1px 0 #fff; }
+
+.nav-button {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: 12px;
+  color: #8c4e76;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .2s, transform .15s;
+}
+
+.nav-button:active {
+  transform: scale(.94);
+}
+
+.nav-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 25px;
+  color: inherit;
+}
+
+.nav-icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-button.active {
+  color: #f23d85;
+}
+
+.nav-button.active .nav-icon {
+  color: #f23d85;
+}
+
+.nav-button.active .home-icon {
+  fill: #ff5c95;
+}
 .page-heading { padding: 14px 3px 15px; }
 .page-heading .eyebrow { margin-bottom: 4px; }
 .page-heading h2 { margin: 0; color: #603d50; font-size: 25px; line-height: 1.15; font-weight: 900; }
