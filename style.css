@@ -100,7 +100,7 @@ button { font: inherit; }
 }
 
 .brand-subtitle {
-  margin: -5px 0 0;
+  margin: -10px 0 0;
   color: #a94e73;
   font-family: 'Baloo 2', 'Nunito', sans-serif;
   font-size: clamp(10px, 2.8vw, 14px);
