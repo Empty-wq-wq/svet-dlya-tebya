@@ -429,25 +429,25 @@ main { display: block; }
   font-weight: 900;
   letter-spacing: .3px;
 }
-.schedule-overview { margin-top: 8px; padding: 7px 11px 6px; border-radius: 21px; background: rgba(255,255,255,.94); }
-.schedule-header { display: flex; align-items: center; gap: 5px; margin: 0 0 3px; margin-bottom: 13px; }
+.schedule-overview { margin-top: 6px; padding: 5px 9px 4px; border-radius: 19px; background: rgba(255,255,255,.94); }
+.schedule-header { display: flex; align-items: center; gap: 4px; margin: 0 0 1px; margin-bottom: 13px; }
 .schedule-title-icon { width: 41px; height: 41px; flex: 0 0 41px; display: grid; place-items: center; border-radius: 14px; color: #dc7398; background: #ffedf3; font-size: 22px; }
-.schedule-header h3 { margin: 0; font-size: clamp(15px, 4.2vw, 17px); color: #684456; font-size: 16px; font-weight: 900; }
+.schedule-header h3 { margin: 0; font-size: 15px; color: #684456; font-size: 16px; font-weight: 900; }
 .section-eyebrow { margin-bottom: 2px; font-size: 8px; }
-.schedule-header-heart { margin-left: auto; color: #ef9bb5; font-size: 19px; }
+.schedule-header-heart { margin-left: auto; color: #ef9bb5; font-size: 17px; }
 .schedule-days { border: 1px solid #f8e3ea; border-radius: 19px; background: #fffdfd; }
-.schedule-day { padding: 4px 2px 5px; }
+.schedule-day { padding: 3px 1px 4px; }
 .schedule-day-head { display: flex; align-items: center; gap: 9px; }
-.day-calendar-icon { width: 40px; height: 40px; flex: 0 0 40px; display: grid; place-items: center; border-radius: 11px; border: 1px solid rgba(255,255,255,.9); color: white; font-size: 15px; font-weight: 900; box-shadow: inset 0 4px 0 rgba(255,255,255,.3); }
+.day-calendar-icon { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; border-radius: 11px; border: 1px solid rgba(255,255,255,.9); color: white; font-size: 15px; font-weight: 900; box-shadow: inset 0 4px 0 rgba(255,255,255,.3); }
 .day-calendar-today { background: linear-gradient(145deg, #9cdbb5, #6fc393); }
 .day-calendar-tomorrow { background: linear-gradient(145deg, #ffc98c, #f0a65e); }
 .day-title-group { flex: 1; min-width: 0; }
-.day-title-group h3 { margin: 0 0 1px; color: #69485a; font-size: 15px; font-weight: 900; }
-.date-big { color: #a98292; font-size: 12px; font-weight: 700; text-transform: capitalize; }
-.day-tag { padding: 5px 8px; border-radius: 20px; color: #4e9e70; background: #e8f7ed; font-size: 10px; font-weight: 900; white-space: nowrap; }
+.day-title-group h3 { margin: 0 0 1px; color: #69485a; font-size: 14px; font-weight: 900; }
+.date-big { color: #a98292; font-size: 11px; font-weight: 700; text-transform: capitalize; }
+.day-tag { padding: 4px 7px; border-radius: 20px; color: #4e9e70; background: #e8f7ed; font-size: 9px; font-weight: 900; white-space: nowrap; }
 .day-tag-soft { color: #bd874c; background: #fff2df; }
-.hours-summary { margin: 3px 2px 4px 46px; color: #947383; font-size: 10px; font-weight: 800; }
-.timeline-track { display: flex; width: calc(100% - 46px); height: 7px; margin-left: 46px; overflow: hidden; border-radius: 20px; background: #f4e9ed; box-shadow: inset 0 1px 2px rgba(110,66,84,.08); }
+.hours-summary { margin: 2px 2px 3px 40px; color: #947383; font-size: 10px; line-height: 1.2; font-weight: 800; }
+.timeline-track { display: flex; width: calc(100% - 40px); height: 6px; margin-left: 40px; overflow: hidden; border-radius: 20px; background: #f4e9ed; box-shadow: inset 0 1px 2px rgba(110,66,84,.08); }
 .timeline-seg { display: block; height: 100%; min-width: 1px; }
 .timeline-seg.is-ok { background: linear-gradient(180deg, #a9dfbd, #79c99b); }
 .timeline-seg.is-alert { background: linear-gradient(180deg, #f6a0b7, #e97798); }
