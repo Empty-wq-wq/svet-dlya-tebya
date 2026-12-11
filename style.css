@@ -290,8 +290,8 @@ main { display: block; }
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 150px;
-  padding: 5px 0 8px;
+  min-height: 125px;
+  padding: 2px 0 5px;
 }
 
 .compliment-sticker-wrap {
