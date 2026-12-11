@@ -333,7 +333,7 @@ main { display: block; }
   grid-template-columns: 34% minmax(0, 1fr);
   align-items: center;
   column-gap: 8px;
-  min-height: 90px;
+  min-height: 86px;
   padding: 0;
   width: 100%;
   box-sizing: border-box;
@@ -343,7 +343,7 @@ main { display: block; }
   position: relative;
   width: 100%;
   min-width: 0;
-  height: 104px;
+  height: 100px;
   margin-left: -10px;
   display: grid;
   place-items: center;
@@ -354,7 +354,7 @@ main { display: block; }
 .bunny-illustration {
   width: 100%;
   max-width: 178px;
-  height: 140px;
+  height: 136px;
   overflow: visible;
   filter: drop-shadow(0 5px 4px rgba(190,119,145,.08));
 }
