@@ -275,26 +275,28 @@ main { display: block; }
 }
 
 .compliment-card::before {
-  content: "♡     ♡       ♡    ♡";
+  content: "♡   ♡      ♡   ♡";
   position: absolute;
-  top: 42px;
+  top: 35px;
   right: 5px;
-  color: rgba(255, 145, 183, .16);
-  font-size: 25px;
-  letter-spacing: 9px;
+  color: rgba(235, 112, 157, .48);
+  font-size: 27px;
+  font-weight: 400;
+  letter-spacing: 8px;
   pointer-events: none;
   transform: rotate(12deg);
   white-space: pre;
 }
 
 .compliment-card::after {
-  content: "♡      ♡    ♡       ♡";
+  content: "♡      ♡   ♡      ♡";
   position: absolute;
-  bottom: 42px;
+  bottom: 35px;
   left: 5px;
-  color: rgba(255, 145, 183, .13);
-  font-size: 21px;
-  letter-spacing: 8px;
+  color: rgba(235, 112, 157, .42);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 7px;
   pointer-events: none;
   transform: rotate(-10deg);
   white-space: pre;
