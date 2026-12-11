@@ -529,3 +529,251 @@ main { display: block; }
   .compliment-text { font-size: 13px; }
   .day-tag { padding: 5px 7px; font-size: 8px; }
 }
+
+/* Обновлённый дизайн блока «Расписание отключений» */
+.schedule-overview {
+  position: relative;
+  margin-top: 16px;
+  padding: 15px 15px 13px;
+  border: 1px solid rgba(255, 255, 255, .98);
+  border-radius: 27px;
+  background: linear-gradient(145deg, #fff 0%, #fffafd 58%, #fff1f6 100%);
+  box-shadow:
+    0 12px 27px rgba(205, 91, 137, .16),
+    inset 0 1px 0 rgba(255, 255, 255, .98);
+}
+
+.schedule-overview::before {
+  content: "♡";
+  position: absolute;
+  top: 20px;
+  left: 15px;
+  color: rgba(235, 112, 157, .30);
+  font-size: 24px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.schedule-overview::after {
+  content: "♡";
+  position: absolute;
+  right: 15px;
+  bottom: 17px;
+  color: rgba(235, 112, 157, .30);
+  font-size: 21px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.schedule-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+.schedule-header h3 {
+  margin: 0;
+  color: #d83f79;
+  font-size: clamp(17px, 4.7vw, 21px);
+  line-height: 1.2;
+  font-weight: 900;
+  text-align: center;
+}
+
+.schedule-header-heart {
+  flex: 0 0 auto;
+  margin: 0;
+  color: #df3978;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.schedule-days {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.schedule-day {
+  padding: 11px 3px 12px;
+}
+
+.schedule-day-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.day-calendar-icon {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: transparent;
+  font-size: 0;
+}
+
+.day-calendar-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 3px rgba(190, 85, 126, .12));
+}
+
+.day-calendar-today,
+.day-calendar-tomorrow {
+  background: transparent;
+}
+
+.day-title-group {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.day-title-group h3 {
+  margin: 0 0 1px;
+  color: #351322;
+  font-size: 19px;
+  line-height: 1.15;
+  font-weight: 900;
+}
+
+.date-big {
+  color: #a56d87;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.day-tag {
+  flex: 0 0 auto;
+  padding: 9px 13px;
+  border-radius: 24px;
+  color: #176b35;
+  background: #d9f0df;
+  font-size: 13px;
+  line-height: 1.15;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.day-tag-soft {
+  color: #a9530c;
+  background: #ffe3a9;
+}
+
+.hours-summary {
+  margin: 7px 2px 6px 68px;
+  color: #986d82;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 800;
+}
+
+.timeline-track {
+  height: 12px;
+  margin-left: 68px;
+  width: calc(100% - 68px);
+  border-radius: 20px;
+  background: #f5e8ed;
+}
+
+.timeline-labels {
+  margin: 4px 1px 0 68px;
+  color: #b18b9d;
+  font-size: 9px;
+}
+
+.schedule-divider {
+  display: block;
+  height: 1px;
+  margin: 1px 0 0;
+  padding: 0;
+  background: #f4dce6;
+  font-size: 0;
+}
+
+.schedule-divider::before,
+.schedule-divider::after {
+  display: none;
+}
+
+.schedule-day-tomorrow {
+  padding-top: 12px;
+}
+
+.schedule-footnote {
+  position: relative;
+  z-index: 1;
+  margin: 9px 2px 0;
+  color: #a16f88;
+  font-size: 11px;
+  line-height: 1.35;
+  font-weight: 800;
+  text-align: center;
+}
+
+.schedule-footnote span {
+  color: #a66a89;
+  font-size: 14px;
+  vertical-align: -1px;
+}
+
+@media (max-width: 370px) {
+  .schedule-overview {
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .schedule-header {
+    gap: 6px;
+  }
+
+  .schedule-header h3 {
+    font-size: 16px;
+  }
+
+  .day-calendar-icon {
+    width: 50px;
+    height: 50px;
+    flex-basis: 50px;
+  }
+
+  .day-title-group h3 {
+    font-size: 17px;
+  }
+
+  .day-tag {
+    padding: 7px 8px;
+    font-size: 11px;
+  }
+
+  .hours-summary,
+  .timeline-track {
+    margin-left: 60px;
+  }
+
+  .timeline-track {
+    width: calc(100% - 60px);
+  }
+
+  .timeline-labels {
+    margin-left: 60px;
+  }
+}

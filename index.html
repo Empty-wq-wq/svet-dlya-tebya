@@ -3023,26 +3023,50 @@
 
         <article class="schedule-overview card">
           <div class="schedule-header">
-            <div class="schedule-title-icon">▦</div>
-            <div><p class="section-eyebrow">ТВОЙ ПЛАН НА ДЕНЬ</p><h3>Расписание отключений</h3></div>
-            <span class="schedule-header-heart">♡</span>
+            <span class="schedule-header-heart" aria-hidden="true">♡</span>
+            <h3>Расписание отключений</h3>
+            <span class="schedule-header-heart" aria-hidden="true">♡</span>
           </div>
+
           <div class="schedule-days">
             <section class="schedule-day">
               <div class="schedule-day-head">
-                <div class="day-calendar-icon day-calendar-today">12</div>
-                <div class="day-title-group"><h3>Сегодня</h3><div id="today-date" class="date-big">—</div></div>
+                <div class="day-calendar-icon day-calendar-today" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="13" width="48" height="44" rx="9" fill="#fff7fa" stroke="#d94b83" stroke-width="3"/>
+                    <path d="M8 23h48" stroke="#d94b83" stroke-width="5"/>
+                    <path d="M20 8v11M44 8v11" stroke="#d94b83" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M32 34c-7-9-16 1 0 14 16-13 7-23 0-14Z" fill="#f28bb0"/>
+                  </svg>
+                </div>
+                <div class="day-title-group">
+                  <h3>Сегодня</h3>
+                  <div id="today-date" class="date-big">—</div>
+                </div>
                 <span class="day-tag">Свет есть</span>
               </div>
               <div id="today-hours-summary" class="hours-summary">Ожидаем данные</div>
               <div id="today-timeline" class="timeline-track"></div>
               <div class="timeline-labels"><span>00:00</span><span>12:00</span><span>24:00</span></div>
             </section>
-            <div class="schedule-divider"><span>✦</span></div>
+
+            <div class="schedule-divider" aria-hidden="true"></div>
+
             <section class="schedule-day schedule-day-tomorrow">
               <div class="schedule-day-head">
-                <div class="day-calendar-icon day-calendar-tomorrow">13</div>
-                <div class="day-title-group"><h3>Завтра</h3><div id="tomorrow-date" class="date-big">—</div></div>
+                <div class="day-calendar-icon day-calendar-tomorrow" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="13" width="48" height="44" rx="9" fill="#fff7fa" stroke="#d94b83" stroke-width="3"/>
+                    <path d="M8 23h48" stroke="#d94b83" stroke-width="5"/>
+                    <path d="M20 8v11M44 8v11" stroke="#d94b83" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="40" cy="43" r="13" fill="#fff" stroke="#d94b83" stroke-width="3"/>
+                    <path d="M40 35v9l6 3" fill="none" stroke="#d94b83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="day-title-group">
+                  <h3>Завтра</h3>
+                  <div id="tomorrow-date" class="date-big">—</div>
+                </div>
                 <span class="day-tag day-tag-soft">Ожидаем график</span>
               </div>
               <div id="tomorrow-hours-summary" class="hours-summary">Ожидаем данные</div>
@@ -3050,6 +3074,7 @@
               <div class="timeline-labels"><span>00:00</span><span>12:00</span><span>24:00</span></div>
             </section>
           </div>
+
           <p class="schedule-footnote"><span>ⓘ</span> Подробный график доступен во вкладке «График»</p>
         </article>
       </section>
