@@ -60,26 +60,40 @@ button { font: inherit; }
 }
 .brand-illustration svg { width: 67px; height: 75px; overflow: visible; }
 .brand-heart { position: absolute; right: 3px; bottom: 8px; color: #e96d98; font-size: 19px; text-shadow: 0 2px 4px #fff; }
-.brand-copy { flex: 1; min-width: 0; }
-.brand-kicker, .status-overline, .section-eyebrow, .eyebrow {
-  margin: 0 0 3px;
-  color: #ce7896;
-  font-size: 9px;
-  line-height: 1.4;
-  font-weight: 900;
-  letter-spacing: 1.5px;
+.brand-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
 }
-.brand-copy h1 { margin: 0; color: #60394b; font-size: clamp(23px, 6vw, 29px); line-height: 1.08; font-weight: 900; letter-spacing: -.8px; }
-.brand-copy h1 span { color: var(--pink); }
-.brand-subtitle { margin: 5px 0 0; color: #a77c8e; font-size: 11px; font-weight: 700; }
-.refresh-button {
-  width: 43px; height: 43px; flex: 0 0 43px;
-  border: 1px solid #f6d5e1; border-radius: 16px;
-  color: var(--pink-strong); background: rgba(255,255,255,.86);
-  box-shadow: 0 5px 14px rgba(190,105,138,.1);
-  font-size: 25px; line-height: 1; cursor: pointer;
+
+.brand-title-arc {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
-.sync-line { display: flex; align-items: center; gap: 7px; min-height: 25px; padding: 0 4px 12px; color: #a78694; font-size: 10px; font-weight: 700; }
+
+.brand-title-arc text {
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+  font-size: 58px;
+  font-weight: 800;
+  fill: #a51d50;
+  letter-spacing: -1px;
+}
+
+.brand-subtitle {
+  margin: -5px 0 0;
+  color: #a94e73;
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+  font-size: clamp(12px, 3.5vw, 18px);
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-align: center;
+}
 .sync-line #sync-time { margin-left: auto; font-variant-numeric: tabular-nums; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: #e8bb7e; box-shadow: 0 0 0 3px rgba(232,187,126,.15); }
 .dot.online { background: #72c99b; box-shadow: 0 0 0 3px rgba(114,201,155,.16); }
