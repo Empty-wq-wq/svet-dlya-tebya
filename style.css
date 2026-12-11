@@ -266,6 +266,38 @@ main { display: block; }
   border: 1px solid rgba(255, 255, 255, .95);
   box-shadow: 0 12px 26px rgba(205, 91, 137, .16), inset 0 1px 0 rgba(255, 255, 255, .95);
 }
+.compliment-card::before,
+.compliment-card::after {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  color: #f5b5ca;
+  font-family: 'Nunito', sans-serif;
+  line-height: 1;
+}
+
+.compliment-card::before {
+  content: "♡";
+  top: 48px;
+  right: 17px;
+  font-size: 39px;
+  opacity: .35;
+  transform: rotate(15deg);
+}
+
+.compliment-card::after {
+  content: "♥";
+  bottom: 47px;
+  left: 13px;
+  font-size: 19px;
+  opacity: .22;
+  transform: rotate(-15deg);
+}
+
+.compliment-card > * {
+  position: relative;
+  z-index: 1;
+}
 
 .compliment-heading-row {
   display: flex;
