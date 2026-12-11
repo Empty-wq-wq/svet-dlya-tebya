@@ -535,23 +535,23 @@ main { display: block; }
 /* Обновлённый дизайн блока «Расписание отключений» */
 .schedule-overview {
   position: relative;
-  margin-top: 16px;
-  padding: 15px 15px 13px;
+  margin-top: 12px;
+  padding: 10px 13px 9px;
   border: 1px solid rgba(255, 255, 255, .98);
-  border-radius: 27px;
+  border-radius: 24px;
   background: linear-gradient(145deg, #fff 0%, #fffafd 58%, #fff1f6 100%);
   box-shadow:
-    0 12px 27px rgba(205, 91, 137, .16),
+    0 10px 22px rgba(205, 91, 137, .14),
     inset 0 1px 0 rgba(255, 255, 255, .98);
 }
 
 .schedule-overview::before {
   content: "♡";
   position: absolute;
-  top: 20px;
-  left: 15px;
+  top: 16px;
+  left: 12px;
   color: rgba(235, 112, 157, .30);
-  font-size: 24px;
+  font-size: 21px;
   line-height: 1;
   pointer-events: none;
 }
@@ -559,10 +559,10 @@ main { display: block; }
 .schedule-overview::after {
   content: "♡";
   position: absolute;
-  right: 15px;
-  bottom: 17px;
+  right: 12px;
+  bottom: 13px;
   color: rgba(235, 112, 157, .30);
-  font-size: 21px;
+  font-size: 19px;
   line-height: 1;
   pointer-events: none;
 }
@@ -573,15 +573,15 @@ main { display: block; }
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 9px;
-  margin: 0 0 12px;
+  gap: 7px;
+  margin: 0 0 6px;
   text-align: center;
 }
 
 .schedule-header h3 {
   margin: 0;
   color: #d83f79;
-  font-size: clamp(17px, 4.7vw, 21px);
+  font-size: clamp(16px, 4.5vw, 19px);
   line-height: 1.2;
   font-weight: 900;
   text-align: center;
@@ -591,7 +591,7 @@ main { display: block; }
   flex: 0 0 auto;
   margin: 0;
   color: #df3978;
-  font-size: 25px;
+  font-size: 22px;
   line-height: 1;
 }
 
@@ -604,20 +604,20 @@ main { display: block; }
 }
 
 .schedule-day {
-  padding: 11px 3px 12px;
+  padding: 7px 3px 8px;
 }
 
 .schedule-day-head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
 }
 
 .day-calendar-icon {
-  width: 58px;
-  height: 58px;
-  flex: 0 0 58px;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
   display: grid;
   place-items: center;
   padding: 0;
@@ -650,26 +650,26 @@ main { display: block; }
 .day-title-group h3 {
   margin: 0 0 1px;
   color: #351322;
-  font-size: 19px;
+  font-size: 17px;
   line-height: 1.15;
   font-weight: 900;
 }
 
 .date-big {
   color: #a56d87;
-  font-size: 14px;
-  line-height: 1.25;
+  font-size: 13px;
+  line-height: 1.2;
   font-weight: 800;
   text-transform: capitalize;
 }
 
 .day-tag {
   flex: 0 0 auto;
-  padding: 9px 13px;
+  padding: 7px 10px;
   border-radius: 24px;
   color: #176b35;
   background: #d9f0df;
-  font-size: 13px;
+  font-size: 11px;
   line-height: 1.15;
   font-weight: 900;
   white-space: nowrap;
@@ -681,21 +681,20 @@ main { display: block; }
 }
 
 .hours-summary {
-  margin: 7px 2px 6px 68px;
+  margin: 5px 2px 5px 56px;
   color: #986d82;
-  font-size: 12px;
-  line-height: 1.35;
+  font-size: 11px;
+  line-height: 1.3;
   font-weight: 800;
 }
 
 .timeline-track {
-  height: 12px;
-  margin-left: 68px;
-  width: calc(100% - 68px);
+  height: 9px;
+  margin-left: 56px;
+  width: calc(100% - 56px);
   border-radius: 20px;
   background: #f5e8ed;
 }
-
 .timeline-labels {
   margin: 4px 1px 0 68px;
   color: #b18b9d;
