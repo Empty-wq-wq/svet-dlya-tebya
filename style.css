@@ -290,7 +290,7 @@ main { display: block; }
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 125px;
+  min-height: 120px;
   padding: 2px 0 5px;
 }
 
