@@ -37,7 +37,7 @@ button { font: inherit; }
   width: min(100%, 520px);
   min-height: 100vh;
   margin: 0 auto;
-  padding: max(12px, env(safe-area-inset-top)) 20px calc(112px + env(safe-area-inset-bottom));
+  padding: max(15px, env(safe-area-inset-top)) 20px calc(112px + env(safe-area-inset-bottom));
   position: relative;
 }
 .app-header {
