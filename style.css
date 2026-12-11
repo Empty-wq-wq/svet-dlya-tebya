@@ -468,10 +468,10 @@ main { display: block; }
   align-items: stretch;
   justify-content: space-around;
   width: min(100%, 520px);
-  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  padding: 2px 4px calc(2px + env(safe-area-inset-bottom));
   border: 1px solid rgba(255,255,255,.95);
   border-bottom: 0;
-  border-radius: 18px 18px 0 0;
+  border-radius: 16px 16px 0 0;
   background: #fff1f6;
   box-shadow: 0 -2px 12px rgba(180,60,110,.12);
 }
