@@ -289,9 +289,9 @@ main { display: block; }
 .compliment-content {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 120px;
-  padding: 2px 0 5px;
+  gap: 6px;
+  min-height: 95px;
+  padding: 0;
 }
 
 .compliment-sticker-wrap {
