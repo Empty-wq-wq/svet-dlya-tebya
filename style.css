@@ -258,21 +258,129 @@ main { display: block; }
   right: 23px;
   font-size: 24px;
 }
-.compliment-card { margin-top: 16px; padding: 15px 15px 0; background: linear-gradient(145deg, #fff 0%, #fff8fb 100%); }
-.compliment-heading-row { display: flex; justify-content: center; align-items: center; gap: 9px; }
-.compliment-heading { margin: 0; color: #a94e73; font-size: 16px; font-weight: 900; }
-.heading-heart { color: #ee8bab; font-size: 18px; }
-.compliment-content { display: flex; align-items: center; gap: 8px; min-height: 150px; padding: 5px 0 8px; }
-.compliment-sticker-wrap { position: relative; width: 47%; min-width: 145px; height: 145px; flex: 0 0 47%; display: grid; place-items: center; border-radius: 22px; background: radial-gradient(circle at 50% 50%, #fff0f5 0%, #fff7fa 65%, rgba(255,255,255,0) 66%); }
-.bunny-illustration { width: 100%; max-width: 178px; height: 145px; overflow: visible; filter: drop-shadow(0 5px 4px rgba(190,119,145,.08)); }
-.compliment-sticker { position: absolute; right: 9px; bottom: 11px; display: none; font-size: 25px; }
-.sticker-spark { position: absolute; color: #ee91ae; font-size: 20px; }
-.sticker-spark-one { top: 13px; left: 15px; }
-.sticker-spark-two { top: 26px; right: 14px; font-size: 17px; }
-.compliment-copy { flex: 1; min-width: 0; padding: 0 3px 0 0; }
-.compliment-text { margin: 0; color: #71465a; font-size: 15px; line-height: 1.42; font-weight: 800; }
-.compliment-note { display: block; margin-top: 9px; color: #bd8a9e; font-size: 10px; line-height: 1.4; font-weight: 700; }
-.compliment-ribbon { display: flex; justify-content: center; align-items: center; gap: 7px; margin: 0 -15px; padding: 9px 12px; color: #bf6687; background: #fff0f5; font-size: 10px; font-weight: 900; letter-spacing: .3px; }
+
+.compliment-card {
+  margin-top: 16px;
+  padding: 15px 15px 0;
+  background: linear-gradient(145deg, #fff0f5 0%, #ffe3ed 100%);
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 12px 26px rgba(205, 91, 137, .16), inset 0 1px 0 rgba(255, 255, 255, .95);
+}
+
+.compliment-heading-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+}
+
+.compliment-heading {
+  margin: 0;
+  color: #df3978;
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.heading-heart {
+  color: #df3978;
+  font-size: 21px;
+}
+
+.compliment-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 150px;
+  padding: 5px 0 8px;
+}
+
+.compliment-sticker-wrap {
+  position: relative;
+  width: 47%;
+  min-width: 145px;
+  height: 145px;
+  flex: 0 0 47%;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 50%, #fff0f5 0%, #fff7fa 65%, rgba(255,255,255,0) 66%);
+}
+
+.bunny-illustration {
+  width: 100%;
+  max-width: 178px;
+  height: 145px;
+  overflow: visible;
+  filter: drop-shadow(0 5px 4px rgba(190,119,145,.08));
+}
+
+.compliment-sticker {
+  position: absolute;
+  right: 9px;
+  bottom: 11px;
+  display: none;
+  font-size: 25px;
+}
+
+.sticker-spark {
+  position: absolute;
+  color: #ee91ae;
+  font-size: 20px;
+}
+
+.sticker-spark-one {
+  top: 13px;
+  left: 15px;
+}
+
+.sticker-spark-two {
+  top: 26px;
+  right: 14px;
+  font-size: 17px;
+}
+
+.compliment-copy {
+  flex: 1;
+  min-width: 0;
+  padding: 0 3px 0 0;
+}
+
+.compliment-text {
+  margin: 0;
+  color: #a92f60;
+  font-size: 17px;
+  line-height: 1.42;
+  font-weight: 900;
+}
+
+.compliment-note {
+  display: block;
+  margin-top: 9px;
+  color: #bd6385;
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.compliment-ribbon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  min-width: 190px;
+  margin: 8px auto 0;
+  padding: 9px 24px;
+  color: #df3978;
+  background: #fff;
+  border: 1px solid rgba(255, 255, 255, .95);
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -3px 9px rgba(205, 91, 137, .08);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .3px;
+}
 .schedule-overview { margin-top: 16px; padding: 17px 16px 13px; background: rgba(255,255,255,.94); }
 .schedule-header { display: flex; align-items: center; gap: 11px; margin-bottom: 13px; }
 .schedule-title-icon { width: 41px; height: 41px; flex: 0 0 41px; display: grid; place-items: center; border-radius: 14px; color: #dc7398; background: #ffedf3; font-size: 22px; }
