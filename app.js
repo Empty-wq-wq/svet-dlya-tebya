@@ -145,7 +145,14 @@ const kyiv = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Kyiv",year:"numer
 const dateKey = (d) => kyiv.format(d);
 const todayKey = dateKey(new Date());
 const plusDay = (key,n) => {const [y,m,d]=key.split("-").map(Number);const x=new Date(Date.UTC(y,m-1,d+n,12));return x.toISOString().slice(0,10)};
-const fmtDate = key => {const [y,m,d]=key.split("-").map(Number);return new Intl.DateTimeFormat("ru-RU",{timeZone:"Europe/Kyiv",day:"numeric",month:"long",weekday:"long"}).format(new Date(Date.UTC(y,m-1,d,12)))};
+const fmtDate = key => {
+  const [y,m,d] = key.split("-").map(Number);
+  return new Intl.DateTimeFormat("ru-RU", {
+    timeZone: "Europe/Kyiv",
+    day: "numeric",
+    month: "long"
+  }).format(new Date(Date.UTC(y,m-1,d,12)));
+};
 
 function mins(t){const [h,m]=t.split(":").map(Number);return h*60+m}
 
