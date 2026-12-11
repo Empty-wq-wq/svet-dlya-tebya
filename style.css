@@ -145,7 +145,7 @@ main { display: block; }
 
 .status-card {
   position: relative;
-  padding: 15px 18px 19px;
+  padding: 10px 16px 12px;
   color: #a93665;
   background: linear-gradient(145deg, #fff0f5 0%, #ffe3ed 100%);
   border: 1px solid rgba(255, 255, 255, .95);
@@ -178,8 +178,8 @@ main { display: block; }
   align-items: center;
   width: fit-content;
   min-width: 190px;
-  min-height: 34px;
-  margin: 0 auto 15px;
+  min-height: 28px;
+  margin: 0 auto 9px;
   padding: 0 20px;
   color: #df3978;
   background: #fff;
@@ -202,7 +202,7 @@ main { display: block; }
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 0 2px;
+  padding: 4px 0 0;
 }
 
 .status-copy {
