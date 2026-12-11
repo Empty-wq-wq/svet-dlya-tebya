@@ -43,35 +43,35 @@ button { font: inherit; }
 .app-header {
   display: flex;
   align-items: center;
-  gap: 7px;
-  min-height: 78px;
-  padding: 0 2px 5px;
+  gap: 5px;
+  min-height: 65px;
+  padding: 0 2px 3px;
 }
 .brand-illustration {
-  width: 60px;
-  height: 68px;
-  flex: 0 0 60px;
+  width: 48px;
+  height: 55px;
+  flex: 0 0 48px;
   position: relative;
   display: grid;
   place-items: center;
-  border-radius: 21px;
+  border-radius: 17px;
   background: linear-gradient(145deg, #fff 0%, #ffe4a0 100%);
   box-shadow: 0 6px 15px rgba(229, 174, 91, .2), inset 0 2px 0 #fff;
   transform: rotate(-3deg);
 }
 
 .brand-illustration svg {
-  width: 52px;
-  height: 58px;
+  width: 42px;
+  height: 47px;
   overflow: visible;
 }
 
 .brand-heart {
   position: absolute;
-  right: 2px;
-  bottom: 6px;
+  right: 1px;
+  bottom: 4px;
   color: #e96d98;
-  font-size: 15px;
+  font-size: 12px;
   text-shadow: 0 2px 4px #fff;
 }
 .brand-copy {
@@ -110,14 +110,14 @@ button { font: inherit; }
 }
 
 .refresh-button {
-  width: 50px;
-  height: 50px;
-  flex: 0 0 50px;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
   display: grid;
   place-items: center;
   padding: 0;
   border: 1px solid rgba(255, 255, 255, .95);
-  border-radius: 18px;
+  border-radius: 15px;
   color: #df3978;
   background: linear-gradient(145deg, #fffafd 0%, #ffe4ef 100%);
   box-shadow:
