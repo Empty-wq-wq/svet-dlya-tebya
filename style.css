@@ -261,8 +261,8 @@ main { display: block; }
 
 .compliment-card {
   margin-top: 16px;
-  padding: 15px 15px 0;
-  background: linear-gradient(145deg, #ffeaf2 0%, #ffdce9 100%);
+  padding: 9px 12px 0;
+  background: linear-gradient(145deg, #ffeaf2 0%, #fff 0%, #fff8fb 100%);
   border: 1px solid rgba(255, 255, 255, .95);
   box-shadow: 0 12px 26px rgba(205, 91, 137, .16), inset 0 1px 0 rgba(255, 255, 255, .95);
 }
@@ -272,6 +272,8 @@ main { display: block; }
   justify-content: center;
   align-items: center;
   gap: 9px;
+  margin-top: -3px;
+  margin-bottom: 2px;
 }
 
 .compliment-heading {
@@ -287,19 +289,22 @@ main { display: block; }
 }
 
 .compliment-content {
-  display: flex;
+  display: grid;
+  grid-template-columns: 34% minmax(0, 1fr);
   align-items: center;
-  gap: 6px;
+  column-gap: 8px;
   min-height: 95px;
   padding: 0;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .compliment-sticker-wrap {
   position: relative;
-  width: 40%;
-  min-width: 112px;
+  width: 100%;
+  min-width: 0;
   height: 110px;
-  flex: 0 0 40%;
+  margin-left: -10px;
   display: grid;
   place-items: center;
   border-radius: 22px;
@@ -340,9 +345,9 @@ main { display: block; }
 }
 
 .compliment-copy {
-  flex: 1;
+  width: 100%;
   min-width: 0;
-  padding: 0 9px 0 0;
+  padding: 0 5px 0 0;
   box-sizing: border-box;
 }
 
