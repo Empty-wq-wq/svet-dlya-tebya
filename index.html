@@ -63,10 +63,16 @@
         <span class="brand-heart">♥</span>
       </div>
       <div class="brand-copy">
-        <p class="brand-kicker">ТВОЁ МАЛЕНЬКОЕ СОЛНЦЕ</p>
-        <h1>Свет для тебя <span>♡</span></h1>
-        <p class="brand-subtitle">Пусть каждый день будет светлым</p>
-      </div>
+  <svg class="brand-title-arc" viewBox="0 0 500 110" aria-label="Свет для тебя">
+    <defs>
+      <path id="brand-curve" d="M 10 83 Q 250 -5 490 83"/>
+    </defs>
+    <text>
+      <textPath href="#brand-curve" startOffset="50%" text-anchor="middle">Свет для тебя ♡</textPath>
+    </text>
+  </svg>
+  <p class="brand-subtitle">МОЁ СОЛНЫШКО ♡</p>
+</div>
       <button id="refresh-button" class="refresh-button" type="button" aria-label="Обновить данные">↻</button>
     </header>
 
