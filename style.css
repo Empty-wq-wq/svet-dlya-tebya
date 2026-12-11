@@ -401,11 +401,11 @@ main { display: block; }
 
 .compliment-note {
   display: block;
-  margin-top: 9px;
+  margin-top: 8px;
   color: #bd6385;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.4;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .compliment-ribbon {
