@@ -93,7 +93,7 @@ button { font: inherit; }
 
 .brand-title-arc text {
   font-family: 'Baloo 2', 'Nunito', sans-serif;
-  font-size: 58px;
+  font-size: 46px;
   font-weight: 800;
   fill: #a51d50;
   letter-spacing: -1px;
@@ -103,7 +103,7 @@ button { font: inherit; }
   margin: -5px 0 0;
   color: #a94e73;
   font-family: 'Baloo 2', 'Nunito', sans-serif;
-  font-size: clamp(12px, 3.5vw, 18px);
+  font-size: clamp(10px, 2.8vw, 14px);
   font-weight: 800;
   letter-spacing: 1px;
   text-align: center;
